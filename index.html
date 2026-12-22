@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#070102" />
+<title>Streamy</title>
+<meta name="description" content="Streamy is a small Android music player with waveform covers, offline downloads, and no ads. APK is 53.31 MB." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#ff2d55;
+    --accent-2:#ff5a7a;
+    --text:#ffffff;
+    --muted:#b9a4a8;
+    --muted-2:#8b787b;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 620px at 8% -10%, rgba(255,45,85,.26), transparent 62%),
+      radial-gradient(820px 560px at 105% 4%, rgba(127,29,29,.38), transparent 58%),
+      linear-gradient(180deg,#2b050a 0%, #150406 40%, #070102 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  svg.i{
+    width:1em;height:1em;flex:none;
+    fill:none;stroke:currentColor;
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    font-size:22px;
+  }
+
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  :focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+  img{display:block;max-width:100%}
+
+  .wrap{
+    width:100%;max-width:1080px;
+    margin:0 auto;padding:0 24px;
+  }
+
+  /* header */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:120;
+    border-bottom:1px solid transparent;
+    transition:background .25s, border-color .25s, backdrop-filter .25s;
+  }
+  .nav.scrolled{
+    background:rgba(9,3,5,.76);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom-color:rgba(255,255,255,.08);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:15px 24px;
+    display:flex;align-items:center;gap:24px;
+  }
+
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.04em;font-size:18px}
+  .brand-mark{
+    width:34px;height:34px;border-radius:10px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#a30f2b);
+    overflow:hidden;flex:none;
+  }
+  .brand-mark img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .brand-fallback{
+    display:flex;align-items:center;justify-content:center;gap:2px;
+    width:100%;height:100%;
+  }
+  .brand-fallback i{
+    display:block;width:2.5px;border-radius:99px;background:#fff;
+    height:8px;animation:bars 1.1s ease-in-out infinite;
+  }
+  .brand-fallback i:nth-child(2){animation-delay:.15s;height:14px}
+  .brand-fallback i:nth-child(3){animation-delay:.3s;height:10px}
+  .brand-fallback i:nth-child(4){animation-delay:.45s;height:6px}
+  @keyframes bars{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+
+  .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .nav-links a{
+    padding:8px 13px;border-radius:999px;
+    font-size:14px;font-weight:700;color:#cdb8bc;
+    transition:color .18s, background .18s;
+  }
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:10px 18px;border-radius:999px;
+    font-size:14px;font-weight:900;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    transition:transform .18s, box-shadow .18s;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,45,85,.4)}
+  .nav-cta svg.i{font-size:15px}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 24px;border-radius:999px;
+    font-size:15px;font-weight:900;letter-spacing:-.01em;
+    transition:transform .2s, box-shadow .2s, background .2s;
+    white-space:nowrap;
+  }
+  .btn svg.i{font-size:18px}
+  .btn.primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;box-shadow:0 14px 34px rgba(255,45,85,.32);
+  }
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,45,85,.46)}
+  .btn.ghost{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.13);
+    color:#fff;
+  }
+  .btn.ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .btn.off{
+    background:rgba(255,255,255,.03);
+    border:1px dashed rgba(255,255,255,.15);
+    color:var(--muted-2);
+    cursor:not-allowed;
+  }
+  .btn.off:hover{transform:none}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* hero */
+  .hero{padding:150px 0 80px}
+  .hero-inner{
+    max-width:1080px;margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:1.05fr .95fr;
+    gap:56px;align-items:center;
+  }
+
+  .hero h1{
+    margin:0 0 20px;
+    font-size:clamp(42px,6.6vw,72px);
+    line-height:.96;letter-spacing:-.055em;font-weight:900;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--accent-2);
+  }
+
+  .hero p.lede{
+    margin:0 0 28px;
+    max-width:500px;
+    font-size:17px;line-height:1.62;color:#c3adb1;
+  }
+
+  .hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:22px}
+
+  .facts{
+    display:flex;flex-wrap:wrap;
+    gap:6px 16px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--muted-2);
+  }
+  .facts span{white-space:nowrap}
+
+  .hero-visual{
+    position:relative;
+    display:flex;align-items:center;justify-content:center;
+    perspective:1200px;
+  }
+  .hero-visual .phone-stage{
+    transform:rotateY(-8deg) rotateX(3deg);
+    transition:transform .55s cubic-bezier(.2,.7,.2,1);
+    animation:bob 7s ease-in-out infinite;
+  }
+  .hero-visual:hover .phone-stage{transform:rotateY(-2deg) rotateX(1deg) scale(1.02)}
+  @keyframes bob{50%{translate:0 -12px}}
+
+  .float-card{
+    position:absolute;z-index:5;
+    display:flex;align-items:center;gap:10px;
+    padding:11px 14px;border-radius:18px;
+    background:rgba(20,7,10,.8);
+    border:1px solid rgba(255,255,255,.12);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 18px 40px rgba(0,0,0,.48);
+    animation:bob 6s ease-in-out infinite;
+  }
+  .fc1{top:10%;left:-5%;animation-delay:-1.5s}
+  .fc2{bottom:13%;right:-4%;animation-delay:-3.5s}
+  .fc-ico{
+    width:36px;height:36px;border-radius:12px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#8f0d24);
+  }
+  .fc-ico svg.i{font-size:17px}
+  .fc-ico.green{background:linear-gradient(135deg,#10b981,#065f46)}
+  .fc-txt b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+  .fc-txt small{display:block;font-size:11px;color:var(--muted-2);font-weight:700;margin-top:1px;white-space:nowrap}
+
+  /* phone */
+  .phone-stage{
+    --s:1;
+    position:relative;
+    width:calc(300px * var(--s));
+    height:calc(620px * var(--s));
+    flex:none;
+  }
+  .phone{
+    position:absolute;top:0;left:0;
+    width:300px;height:620px;
+    transform:scale(var(--s));
+    transform-origin:top left;
+    border-radius:44px;
+    padding:9px;
+    background:linear-gradient(160deg,#2c2c31,#0b0b0d 45%,#16161a);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.09) inset,
+      0 40px 80px rgba(0,0,0,.6);
+  }
+  .phone-screen{
+    position:relative;
+    width:100%;height:100%;
+    border-radius:36px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    background:
+      radial-gradient(520px 380px at 12% -6%, rgba(255,45,85,.28), transparent 62%),
+      linear-gradient(180deg,#2b050a 0%,#140406 46%,#070102 100%);
+    font-size:11px;
+  }
+  .p-notch{
+    position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:76px;height:19px;border-radius:99px;background:#08080a;z-index:6;
+  }
+  .p-status{
+    height:35px;flex:none;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 19px;
+    font-size:9px;font-weight:800;color:#fff;
+  }
+  .p-body{padding:4px 15px 0;flex:1;min-height:0;overflow:hidden}
+
+  .p-greeting{font-size:17px;font-weight:900;letter-spacing:-.045em;margin:6px 0 13px}
+  .p-h{font-size:12.5px;font-weight:800;letter-spacing:-.035em;margin:12px 0 9px}
+
+  .wave{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:100%;color:currentColor}
+  .wave i{
+    display:block;width:2px;height:var(--h);border-radius:99px;
+    background:currentColor;animation:wv 1.2s ease-in-out infinite;
+    animation-delay:var(--d);
+  }
+  @keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+  .wave.big i{width:3px}
+
+  .p-quick{width:96px}
+  .p-cover{
+    width:96px;height:96px;border-radius:20px;
+    background:linear-gradient(145deg,#131316,#09090b);
+    border:1px solid rgba(255,255,255,.07);
+    display:grid;place-items:center;color:#fff;
+  }
+  .p-cover .wave{width:70%;height:46%}
+  .p-quick-title{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .p-feat{
+    position:relative;height:150px;margin-top:14px;
+    border-radius:22px;padding:12px;
+    background:linear-gradient(145deg,#131316,#0a0a0c 60%,#151518);
+    border:1px solid rgba(255,255,255,.08);
+    display:flex;flex-direction:column;justify-content:space-between;
+    overflow:hidden;
+  }
+  .p-feat-wave{position:absolute;inset:0;display:grid;place-items:center;color:#6d6d73;opacity:.5}
+  .p-feat-wave .wave{width:88%;height:56%}
+  .p-badge{
+    position:relative;z-index:1;align-self:flex-start;
+    padding:5px 10px;border-radius:99px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    font-size:7px;font-weight:900;letter-spacing:.12em;
+  }
+  .p-feat-row{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+  .p-feat-title{font-size:15px;font-weight:900;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-feat-sub{font-size:10px;color:#a29497;font-weight:700;margin-top:2px}
+  .p-play{
+    width:36px;height:36px;border-radius:50%;background:#fff;color:#0b0b0c;
+    display:grid;place-items:center;flex:none;
+  }
+  .p-play svg.i{font-size:15px;margin-left:2px}
+
+  .p-mini-row{display:flex;gap:10px}
+  .p-mini{width:104px}
+  .p-mini-cover{
+    width:104px;height:104px;border-radius:20px;
+    background:linear-gradient(145deg,#131316,#09090b);
+    border:1px solid rgba(255,255,255,.07);
+    display:grid;place-items:center;color:#fff;
+  }
+  .p-mini-cover .wave{width:70%;height:46%}
+
+  .p-search{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;border-radius:99px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.08);
+    color:#a29497;font-size:11px;font-weight:700;
+    margin:8px 0 16px;
+  }
+  .p-search svg.i{font-size:14px}
+  .p-browse{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .p-bcard{
+    position:relative;height:66px;border-radius:16px;padding:9px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    font-size:10px;font-weight:900;letter-spacing:-.03em;line-height:1.1;
+    border:1px solid rgba(255,255,255,.08);
+    overflow:hidden;
+  }
+  .p-bcard svg.i{font-size:17px;align-self:flex-end;opacity:.9}
+  .p-b1{background:linear-gradient(135deg,#be185d,#7f1d1d 70%,#360812)}
+  .p-b2{background:linear-gradient(135deg,#b45309,#5b2b0a 70%,#2a1206)}
+  .p-b3{background:linear-gradient(135deg,#65a30d,#365314 70%,#14210a)}
+  .p-b4{background:linear-gradient(135deg,#10b981,#065f46 70%,#052e22)}
+  .p-b5{background:linear-gradient(135deg,#0284c7,#1e3a8a 70%,#0b1736)}
+  .p-b6{background:linear-gradient(135deg,#7c3aed,#4c1d95 70%,#1e0b3a)}
+
+  .p-newpl{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px;border-radius:99px;background:#fff;color:#130305;
+    font-size:11.5px;font-weight:900;margin:4px 0 16px;
+  }
+  .p-newpl svg.i{font-size:14px}
+  .p-lib{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .p-lcard{padding:8px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07)}
+  .p-lcover{
+    width:100%;aspect-ratio:1/1;border-radius:15px;overflow:hidden;
+    display:grid;place-items:center;color:#fff;margin-bottom:8px;
+  }
+  .p-lcover.dark{background:linear-gradient(145deg,#111113,#08080a)}
+  .p-lcover.dark .wave{width:72%;height:44%}
+  .p-lcover.icon{background:linear-gradient(135deg,#334155,#0f172a)}
+  .p-lcover.icon svg.i{font-size:30px}
+  .p-lcover.liked{
+    position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    padding:10px;
+    background:
+      radial-gradient(circle at 25% 20%, #7c3aed, transparent 38%),
+      radial-gradient(circle at 78% 30%, #22c55e, transparent 32%),
+      radial-gradient(circle at 50% 84%, #db2777, transparent 44%),
+      linear-gradient(135deg,#0f172a,#4c1d95 55%,#111827);
+  }
+  .p-lcover.liked em{
+    position:relative;font-family:Georgia,serif;font-style:italic;
+    font-size:16px;font-weight:800;letter-spacing:-.04em;line-height:1;
+  }
+  .p-lcover.liked small{position:relative;font-size:7px;font-weight:800;color:#ffb7c8;letter-spacing:.1em;margin-top:2px}
+  .p-lname{font-size:10.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-lmeta{font-size:8px;color:#a29497;font-weight:700;margin-top:2px}
+
+  .p-profile{
+    margin-top:6px;
+    padding:20px 14px;
+    border-radius:26px;
+    text-align:center;
+    position:relative;overflow:hidden;
+    background:radial-gradient(circle at 50% 0%, #6b0f1a 0%, #3a0810 44%, #180407 100%);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .p-profile::before{
+    content:"";position:absolute;inset:-20%;
+    background:repeating-radial-gradient(circle at 50% 0%, transparent 0 26px, rgba(255,255,255,.06) 27px 28px);
+    pointer-events:none;
+  }
+  .p-avatar-ring{
+    position:relative;z-index:1;
+    width:62px;height:62px;margin:0 auto 10px;padding:3px;
+    background:linear-gradient(135deg,#38bdf8,#a855f7,#ec4899);
+    clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+  }
+  .p-avatar{
+    width:100%;height:100%;display:grid;place-items:center;
+    background:linear-gradient(135deg,#7f1d1d,#4c0519);
+    clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+    font-size:25px;font-weight:900;letter-spacing:-.06em;
+  }
+  .p-pname{position:relative;z-index:1;font-size:19px;font-weight:900;letter-spacing:-.05em}
+  .p-phandle{
+    position:relative;z-index:1;display:inline-block;margin-top:5px;
+    padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.15);
+    font-size:8.5px;font-weight:800;color:#ffe6e9;
+  }
+  .p-pbio{position:relative;z-index:1;margin:8px 0 12px;font-size:9.5px;color:#f0d5d8;font-weight:600}
+  .p-anthem{
+    position:relative;z-index:1;
+    display:flex;align-items:center;gap:8px;text-align:left;
+    padding:8px;border-radius:16px;
+    background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);
+    margin-bottom:12px;
+  }
+  .p-anthem-cover{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:#0d0d0f;display:grid;place-items:center;color:#fff;
+  }
+  .p-anthem-cover .wave{width:72%;height:42%}
+  .p-anthem-info{flex:1;min-width:0}
+  .p-anthem-info span{display:block;font-size:6.5px;font-weight:900;letter-spacing:.14em;color:#d7a7ae}
+  .p-anthem-info b{display:block;font-size:10.5px;font-weight:900;letter-spacing:-.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .p-anthem-play svg.i{font-size:12px}
+  .p-edit{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 20px;border-radius:99px;background:#fff;color:#130305;
+    font-size:10.5px;font-weight:900;margin-bottom:8px;
+  }
+  .p-edit svg.i{font-size:12px}
+  .p-logout{
+    position:relative;z-index:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:9px 18px;border-radius:99px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.1);
+    color:#ff9aac;font-size:10.5px;font-weight:800;
+  }
+  .p-logout svg.i{font-size:12px}
+  .p-saved{position:relative;z-index:1;display:block;margin-top:12px;font-size:7.5px;color:#e8c0c5;font-weight:700}
+
+  .p-nav{
+    height:54px;flex:none;
+    display:flex;align-items:center;justify-content:space-around;gap:4px;
+    padding:0 10px;
+  }
+  .p-nav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 0;border-radius:15px;
+    font-size:7px;font-weight:800;color:#9c8c8f;
+  }
+  .p-nav-item svg.i{font-size:14px}
+  .p-nav-item.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+    box-shadow:0 6px 16px rgba(255,45,85,.4);
+  }
+
+  /* sections */
+  section{padding:96px 0}
+  .sec-head{max-width:560px;margin:0 0 44px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{
+    margin:0 0 12px;
+    font-size:clamp(28px,4vw,42px);
+    line-height:1.02;letter-spacing:-.05em;font-weight:900;
+  }
+  .sec-head p{margin:0;font-size:16.5px;line-height:1.65;color:#bda8ac}
+
+  /* features */
+  .feat-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  .feat{
+    padding:24px;
+    border-radius:22px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.075);
+    transition:transform .22s, background .22s, border-color .22s;
+  }
+  .feat:hover{
+    transform:translateY(-4px);
+    background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.14);
+  }
+  .feat-ico{
+    width:40px;height:40px;border-radius:13px;
+    display:grid;place-items:center;
+    background:rgba(255,45,85,.16);
+    border:1px solid rgba(255,45,85,.3);
+    color:#ff8098;
+    margin-bottom:16px;
+  }
+  .feat-ico svg.i{font-size:19px}
+  .feat h3{margin:0 0 7px;font-size:17px;letter-spacing:-.03em;font-weight:900}
+  .feat p{margin:0;font-size:14.5px;line-height:1.62;color:#b39ea2}
+
+  /* screens */
+  .shots{
+    display:flex;gap:26px;
+    overflow-x:auto;
+    padding:10px 4px 26px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    justify-content:center;
+  }
+  .shots::-webkit-scrollbar{display:none}
+  .shot{
+    scroll-snap-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:14px;
+    flex:none;
+  }
+  .shot .phone-stage{--s:.78}
+  .shot .phone{box-shadow:0 0 0 1px rgba(255,255,255,.09) inset, 0 30px 60px rgba(0,0,0,.5)}
+  .shot-label{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--muted-2);
+    letter-spacing:.02em;
+  }
+  .shot-label b{color:#ff8098;font-weight:700}
+  .shots-hint{
+    text-align:center;
+    font-size:12.5px;
+    color:#7b696c;
+    font-family:var(--mono);
+    margin-top:-8px;
+  }
+
+  /* pricing */
+  .why{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;
+  }
+  .why-list{display:grid;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+  .why-list li{
+    display:flex;align-items:flex-start;gap:13px;
+    padding:15px 17px;border-radius:18px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.07);
+  }
+  .why-check{
+    width:22px;height:22px;border-radius:50%;flex:none;
+    display:grid;place-items:center;
+    background:rgba(16,185,129,.18);
+    border:1px solid rgba(16,185,129,.4);
+    color:#6ee7b7;
+    margin-top:1px;
+  }
+  .why-check svg.i{font-size:12px;stroke-width:3}
+  .why-list b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+  .why-list span{font-size:13.5px;color:#b39ea2;line-height:1.5}
+
+  .note-box{
+    padding:30px;
+    border-radius:26px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+  }
+  .note-box .big{
+    font-size:clamp(52px,8vw,84px);
+    font-weight:900;letter-spacing:-.07em;line-height:1;
+    color:#fff;
+  }
+  .note-box .sub{
+    margin-top:6px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:#ff8098;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .note-box p{
+    margin:22px 0 0;padding-top:22px;
+    border-top:1px solid rgba(255,255,255,.09);
+    font-size:14px;line-height:1.65;color:#a8959a;
+  }
+
+  /* download */
+  .dl{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:40px;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+  }
+  .dl h2{
+    margin:0 0 14px;
+    font-size:clamp(28px,4vw,40px);
+    line-height:1.02;letter-spacing:-.05em;font-weight:900;
+  }
+  .dl p{margin:0 0 26px;font-size:16px;line-height:1.65;color:#bda8ac;max-width:440px}
+  .dl-buttons{display:grid;gap:11px;max-width:360px}
+  .dl-buttons .btn{width:100%;justify-content:flex-start;padding:15px 20px}
+  .dl-buttons .btn .t{display:grid;text-align:left;gap:1px}
+  .dl-buttons .btn .t b{font-size:14.5px;font-weight:900;letter-spacing:-.02em}
+  .dl-buttons .btn .t small{font-size:11.5px;font-weight:700;opacity:.75}
+
+  .build{
+    padding:24px;
+    border-radius:22px;
+    background:rgba(0,0,0,.3);
+    border:1px solid rgba(255,255,255,.08);
+    align-self:center;
+  }
+  .build-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:16px;margin-bottom:16px;
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .build-head b{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .tag{
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:#6ee7b7;
+    border:1px solid rgba(52,211,153,.35);
+    background:rgba(52,211,153,.12);
+    padding:4px 9px;border-radius:99px;
+    letter-spacing:.06em;
+  }
+  .rows{display:grid;gap:11px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13.5px}
+  .row span{color:var(--muted-2);font-weight:700}
+  .row b{font-family:var(--mono);font-size:12.5px;font-weight:700;text-align:right}
+
+  /* faq */
+  .faq-list{max-width:740px;margin:0 auto;display:grid;gap:10px}
+  details.faq{
+    border-radius:18px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.07);
+    transition:background .2s, border-color .2s;
+  }
+  details.faq[open]{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+  details.faq summary{
+    list-style:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:18px 22px;
+    font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary svg.i{font-size:17px;color:#ff8098;transition:transform .25s}
+  details.faq[open] summary svg.i{transform:rotate(180deg)}
+  details.faq .body{
+    padding:0 22px 20px;
+    font-size:14.5px;line-height:1.68;color:#b39ea2;
+  }
+
+  /* closing */
+  .closing{
+    text-align:center;
+    padding:90px 24px;
+  }
+  .closing h2{
+    margin:0 0 14px;
+    font-size:clamp(30px,5vw,52px);
+    line-height:1;letter-spacing:-.055em;font-weight:900;
+  }
+  .closing p{margin:0 auto 28px;max-width:440px;font-size:16.5px;line-height:1.6;color:#bda8ac}
+  .closing .hero-cta{justify-content:center;margin-bottom:0}
+
+  footer{
+    border-top:1px solid rgba(255,255,255,.07);
+    padding:40px 0 34px;
+    background:rgba(0,0,0,.22);
+  }
+  .foot{
+    display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;
+    padding-bottom:26px;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .foot-brand{max-width:300px}
+  .foot-brand p{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:#8b787b}
+  .foot-links{display:flex;flex-wrap:wrap;gap:40px}
+  .foot-col h4{
+    margin:0 0 12px;font-size:11px;font-weight:900;
+    letter-spacing:.14em;text-transform:uppercase;color:#7b696c;
+  }
+  .foot-col a,
+  .foot-col span{
+    display:block;padding:4px 0;
+    font-size:13.5px;font-weight:700;color:#c2aeb2;
+  }
+  .foot-col a:hover{color:#fff}
+  .foot-bottom{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+    padding-top:22px;
+    font-size:12px;color:#6f5d60;
+    font-family:var(--mono);
+  }
+
+  @media (max-width:1040px){
+    .hero-inner{grid-template-columns:1fr;gap:56px;text-align:center}
+    .hero p.lede{margin-left:auto;margin-right:auto}
+    .hero-cta{justify-content:center}
+    .facts{justify-content:center}
+    .hero-visual .phone-stage{--s:.92;transform:none}
+    .hero-visual:hover .phone-stage{transform:scale(1.02)}
+    .fc1{left:-2%}
+    .fc2{right:-2%}
+    .sec-head{margin-left:auto;margin-right:auto;text-align:center}
+    .why{grid-template-columns:1fr;gap:36px}
+    .feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dl{grid-template-columns:1fr;gap:30px;padding:32px}
+    .shots{justify-content:flex-start}
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .nav-cta{margin-left:auto}
+  }
+
+  @media (max-width:680px){
+    .wrap,.hero-inner,.nav-inner{padding-left:18px;padding-right:18px}
+    .hero{padding-top:126px;padding-bottom:56px}
+    section{padding:70px 0}
+    .feat-grid{grid-template-columns:1fr}
+    .hero-visual .phone-stage{--s:.82}
+    .fc1,.fc2{display:none}
+    .shot .phone-stage{--s:.7}
+    .dl{padding:24px 18px;border-radius:24px}
+    .note-box{padding:24px 20px}
+    .foot-links{gap:28px}
+  }
+
+  @media (max-width:420px){
+    .hero-visual .phone-stage{--s:.74}
+    .shot .phone-stage{--s:.66}
+    .btn{padding:14px 20px;font-size:14px}
+    .nav-inner{padding-left:14px;padding-right:14px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms!important;
+      animation-iteration-count:1!important;
+      transition-duration:.001ms!important;
+      scroll-behavior:auto!important;
+    }
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2l2-7 3 14 3-11 3 8 2-4h3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M8.5 5.6A5.5 5.5 0 0 1 17.6 9 4 4 0 0 1 19 16.7"/><path d="M6.3 8.6A5.5 5.5 0 0 0 6 19h9"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9-1 12-5 16-9 16Z"/><path d="M4 20c3-5 7-9 12-12"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 7.5v9M3.5 9.5v5M17.5 7.5v9M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-3Z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9Z"/><path d="m9 9-1.6-3"/><path d="m15 9 1.6-3"/><path d="M5 10v5M19 10v5"/><circle cx="10" cy="13" r=".8" fill="currentColor" stroke="none"/><circle cx="14" cy="13" r=".8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Streamy home">
+      <span class="brand-mark" id="brandMark">
+        <span class="brand-fallback" id="brandFallback" hidden>
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </span>
+      <span class="brand-name">Streamy</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#download">Download</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="#download">
+      <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <h1 class="reveal">Music without the<br><em>monthly bill.</em></h1>
+
+      <p class="lede reveal">
+        Streamy is a small Android music player. Waveform covers, offline downloads, no ads.
+        Open it, pick a song, press play.
+      </p>
+
+      <div class="hero-cta reveal">
+        <a class="btn primary" href="streamy-1.0.0.apk" download>
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
+          Download APK
+        </a>
+        <a class="btn ghost" href="#screens">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg>
+          See the screens
+        </a>
+      </div>
+
+      <div class="facts reveal">
+        <span>v1.0.0</span>
+        <span>53.31 MB</span>
+        <span>Android 8.0+</span>
+        <span>works offline</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-card fc1">
+        <div class="fc-ico">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg>
+        </div>
+        <div class="fc-txt">
+          <b>Now playing</b>
+          <small>Pool Lights</small>
+        </div>
+      </div>
+
+      <div class="float-card fc2">
+        <div class="fc-ico green">
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-cloud-off"/></svg>
+        </div>
+        <div class="fc-txt">
+          <b>Saved offline</b>
+          <small>for the train ride</small>
+        </div>
+      </div>
+
+      <div class="phone-stage" style="--s:1">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-notch"></div>
+            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+
+            <div class="p-body">
+              <div class="p-greeting">Good evening, sam</div>
+              <div class="p-h">Available offline</div>
+
+              <div class="p-quick">
+                <div class="p-cover"><div class="wave" data-wave="18" data-seed="3"></div></div>
+                <div class="p-quick-title">Night Bus</div>
+              </div>
+
+              <div class="p-feat">
+                <div class="p-feat-wave"><div class="wave big" data-wave="34" data-seed="5"></div></div>
+                <span class="p-badge">FEATURED</span>
+                <div class="p-feat-row">
+                  <div style="min-width:0">
+                    <div class="p-feat-title">Pool Lights</div>
+                    <div class="p-feat-sub">Kite Club</div>
+                  </div>
+                  <div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
+                </div>
+              </div>
+
+              <div class="p-h">Because you like Kite Club</div>
+
+              <div class="p-mini-row">
+                <div class="p-mini">
+                  <div class="p-mini-cover"><div class="wave" data-wave="14" data-seed="2"></div></div>
+                </div>
+                <div class="p-mini">
+                  <div class="p-mini-cover"><div class="wave" data-wave="14" data-seed="8"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-nav">
+              <div class="p-nav-item active">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span>
+              </div>
+              <div class="p-nav-item">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span>
+              </div>
+              <div class="p-nav-item">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span>
+              </div>
+              <div class="p-nav-item">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>What it actually does.</h2>
+      <p>No social feed, no podcast tab. Just your music and a player that stays out of the way.</p>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-cloud-off"/></svg></div>
+        <h3>Downloads work offline</h3>
+        <p>Save a track once and it stays on your phone. Fine on flights, in the subway, or when your data runs out.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-wave"/></svg></div>
+        <h3>Covers that move</h3>
+        <p>Covers are drawn as waveforms and bounce while the song plays. Better than a blank grey square.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></div>
+        <h3>Browse by mood</h3>
+        <p>Pick something like late night drive or focus beats and get a list to start from.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-heart"/></svg></div>
+        <h3>Liked songs</h3>
+        <p>Tap the heart and it goes to Liked Songs. Build your own playlists from there.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></div>
+        <h3>Opens fast</h3>
+        <p>No quiz, no six screens before the home page. It opens straight to your music.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
+        <h3>No ads</h3>
+        <p>No audio ads, no banners, no sign in to keep listening. A song ends and the next one starts.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>What it looks like.</h2>
+      <p>Home, search, library, profile. Drag or swipe through them.</p>
+    </div>
+  </div>
+
+  <div class="shots" id="shots">
+
+    <div class="shot reveal">
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-notch"></div>
+            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+            <div class="p-body">
+              <div class="p-greeting">Good evening, sam</div>
+              <div class="p-h">Available offline</div>
+              <div class="p-quick">
+                <div class="p-cover"><div class="wave" data-wave="18" data-seed="3"></div></div>
+                <div class="p-quick-title">Night Bus</div>
+              </div>
+              <div class="p-feat">
+                <div class="p-feat-wave"><div class="wave big" data-wave="34" data-seed="5"></div></div>
+                <span class="p-badge">FEATURED</span>
+                <div class="p-feat-row">
+                  <div style="min-width:0">
+                    <div class="p-feat-title">Pool Lights</div>
+                    <div class="p-feat-sub">Kite Club</div>
+                  </div>
+                  <div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
+                </div>
+              </div>
+              <div class="p-h">Because you like Kite Club</div>
+              <div class="p-mini-row">
+                <div class="p-mini"><div class="p-mini-cover"><div class="wave" data-wave="14" data-seed="2"></div></div></div>
+                <div class="p-mini"><div class="p-mini-cover"><div class="wave" data-wave="14" data-seed="8"></div></div></div>
+              </div>
+            </div>
+            <div class="p-nav">
+              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="shot-label"><b>01</b> home</span>
+    </div>
+
+    <div class="shot reveal">
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-notch"></div>
+            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+            <div class="p-body">
+              <div class="p-greeting">Search</div>
+              <div class="p-search">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg>
+                Songs, artists, vibes...
+              </div>
+              <div class="p-h">Browse all</div>
+              <div class="p-browse">
+                <div class="p-bcard p-b1">Chill vibes<svg class="i" viewBox="0 0 24 24"><use href="#i-leaf"/></svg></div>
+                <div class="p-bcard p-b2">Hip hop hits<svg class="i" viewBox="0 0 24 24"><use href="#i-mic"/></svg></div>
+                <div class="p-bcard p-b3">Late night drive<svg class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg></div>
+                <div class="p-bcard p-b4">Workout energy<svg class="i" viewBox="0 0 24 24"><use href="#i-dumbbell"/></svg></div>
+                <div class="p-bcard p-b5">Throwbacks<svg class="i" viewBox="0 0 24 24"><use href="#i-history"/></svg></div>
+                <div class="p-bcard p-b6">Focus beats<svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></div>
+              </div>
+            </div>
+            <div class="p-nav">
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
+              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="shot-label"><b>02</b> search</span>
+    </div>
+
+    <div class="shot reveal">
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-notch"></div>
+            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+            <div class="p-body">
+              <div class="p-greeting">Library</div>
+              <div class="p-newpl">
+                <svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
+                New playlist
+              </div>
+              <div class="p-lib">
+                <div class="p-lcard">
+                  <div class="p-lcover liked">
+                    <em>liked</em>
+                    <small>your picks</small>
+                  </div>
+                  <div class="p-lname">Liked Songs</div>
+                  <div class="p-lmeta">12 songs</div>
+                </div>
+                <div class="p-lcard">
+                  <div class="p-lcover dark"><div class="wave" data-wave="16" data-seed="4"></div></div>
+                  <div class="p-lname">Downloads</div>
+                  <div class="p-lmeta">4 songs</div>
+                </div>
+                <div class="p-lcard">
+                  <div class="p-lcover icon"><svg class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg></div>
+                  <div class="p-lname">late drives</div>
+                  <div class="p-lmeta">7 songs</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-nav">
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
+              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="shot-label"><b>03</b> library</span>
+    </div>
+
+    <div class="shot reveal">
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="p-notch"></div>
+            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+            <div class="p-body">
+              <div class="p-profile">
+                <div class="p-avatar-ring"><div class="p-avatar">S</div></div>
+                <div class="p-pname">sam</div>
+                <div class="p-phandle">night listener</div>
+                <div class="p-pbio">mostly here for slow songs</div>
+
+                <div class="p-anthem">
+                  <div class="p-anthem-cover"><div class="wave" data-wave="12" data-seed="6"></div></div>
+                  <div class="p-anthem-info">
+                    <span>MY ANTHEM</span>
+                    <b>Pool Lights</b>
+                  </div>
+                  <div class="p-anthem-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
+                </div>
+
+                <div class="p-edit">
+                  <svg class="i" viewBox="0 0 24 24"><use href="#i-pencil"/></svg>
+                  Edit profile
+                </div>
+                <div class="p-logout">
+                  <svg class="i" viewBox="0 0 24 24"><use href="#i-power"/></svg>
+                  Log out
+                </div>
+                <span class="p-saved">saved on this device</span>
+              </div>
+            </div>
+            <div class="p-nav">
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
+              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
+              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="shot-label"><b>04</b> profile</span>
+    </div>
+
+  </div>
+  <p class="shots-hint">drag or swipe to see the rest</p>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="why">
+      <div class="reveal">
+        <h2 style="margin:0 0 14px;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-.05em;font-weight:900">
+          There is no premium tab.
+        </h2>
+        <p style="margin:0;font-size:16.5px;line-height:1.65;color:#bda8ac;max-width:470px">
+          Streamy is a small project, not a startup with investors to pay back. No ads, no upgrade button, no trial that quietly turns into a bill.
+        </p>
+
+        <ul class="why-list">
+          <li>
+            <span class="why-check"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <div>
+              <b>No account needed</b>
+              <span>Open the app and press play. Signing in just lets your playlists follow you to another phone.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-check"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <div>
+              <b>No ads, not even audio ones</b>
+              <span>A song ends and the next one starts. That's the whole interruption policy.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-check"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <div>
+              <b>Nothing to unlock</b>
+              <span>Everything in the app works from the first launch.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-check"><svg class="i" viewBox="0 0 24 24"><use href="#i-check"/></svg></span>
+            <div>
+              <b>Files stay on your phone</b>
+              <span>Downloads live on the device. Nothing gets locked behind a subscription.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="note-box reveal">
+        <div class="big">$0</div>
+        <div class="sub">no trial, no upgrade</div>
+        <p>
+          That's the whole pricing page. There isn't another one. If you ever see a paywall inside the app, it's a bug and you should tell me.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:0">
+  <div class="wrap">
+    <div class="dl reveal">
+      <div>
+        <h2>Get the APK.</h2>
+        <p>
+          The file is 53.31 MB. Move it to your phone, tap it, and allow installs from that app if Android asks. No account needed.
+        </p>
+
+        <div class="dl-buttons">
+          <a class="btn primary" href="streamy-1.0.0.apk" download>
+            <svg class="i" viewBox="0 0 24 24"><use href="#i-android"/></svg>
+            <span class="t">
+              <b>Download APK</b>
+              <small>Android 8.0+, 53.31 MB</small>
+            </span>
+          </a>
+
+          <a class="btn ghost" href="#screens">
+            <svg class="i" viewBox="0 0 24 24"><use href="#i-phone"/></svg>
+            <span class="t">
+              <b>Look at the screens first</b>
+              <small>before you install anything</small>
+            </span>
+          </a>
+
+          <a class="btn off" href="#" aria-disabled="true" onclick="return false">
+            <svg class="i" viewBox="0 0 24 24"><use href="#i-windows"/></svg>
+            <span class="t">
+              <b>iPhone and Windows</b>
+              <small>not ready yet</small>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="build">
+        <div class="build-head">
+          <b>Current build</b>
+          <span class="tag">ANDROID</span>
+        </div>
+        <div class="rows">
+          <div class="row"><span>Version</span><b>1.0.0</b></div>
+          <div class="row"><span>Size</span><b>53.31 MB</b></div>
+          <div class="row"><span>Requires</span><b>Android 8.0+</b></div>
+          <div class="row"><span>File type</span><b>APK</b></div>
+          <div class="row"><span>Updated</span><b>2026</b></div>
+          <div class="row"><span>Sign in</span><b>optional</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Stuff people ask.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq reveal" open>
+        <summary>
+          Do I have to pay for anything?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          No. No premium tab, no ads, no paid features. If you ever see a paywall, it's a bug.
+        </div>
+      </details>
+
+      <details class="faq reveal">
+        <summary>
+          Do I need an account?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          No. Open it and play. Signing in just lets your playlists and profile follow you to another phone.
+        </div>
+      </details>
+
+      <details class="faq reveal">
+        <summary>
+          How does offline work?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          Tap download on a track and it stays on your phone. It plays with airplane mode on.
+        </div>
+      </details>
+
+      <details class="faq reveal">
+        <summary>
+          Can I add my own MP3s?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          Yep. Pick a file from your phone and it shows up in Downloads with the same player and waveform cover.
+        </div>
+      </details>
+
+      <details class="faq reveal">
+        <summary>
+          Which phones does it run on?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          Android 8.0 and newer. The APK is 53.31 MB. iPhone and Windows builds aren't ready yet.
+        </div>
+      </details>
+
+      <details class="faq reveal">
+        <summary>
+          Is this connected to Spotify?
+          <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
+        </summary>
+        <div class="body">
+          No. It's a separate app, not affiliated with Spotify, Apple Music, or any other streaming service.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing reveal">
+  <h2>Give it a try.</h2>
+  <p>If you don't like it, uninstall it. There's no account to cancel and no trial to remember.</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="streamy-1.0.0.apk" download>
+      <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
+      Download APK
+    </a>
+    <a class="btn ghost" href="#faq">
+      <svg class="i" viewBox="0 0 24 24"><use href="#i-phone"/></svg>
+      Read the FAQ
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" id="brandMarkFoot">
+            <span class="brand-fallback" id="brandFallbackFoot" hidden>
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </span>
+          <span class="brand-name">Streamy</span>
+        </a>
+        <p>A small Android music player. No ads, no subscription, no store wrapper.</p>
+      </div>
+
+      <div class="foot-links">
+        <div class="foot-col">
+          <h4>On this page</h4>
+          <a href="#features">Features</a>
+          <a href="#screens">Screens</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>Build</h4>
+          <span>version 1.0.0</span>
+          <span>53.31 MB</span>
+          <span>Android 8.0+</span>
+          <span>updated 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 Streamy</span>
+      <span>not affiliated with any streaming service</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* icon loader with fallbacks */
+  const iconNames = [
+    'Streamy Icon.png',
+    'Streamy Icon.jpg',
+    'Streamy Icon.webp',
+    'StreamyIcon.png',
+    'streamy-icon.png',
+    'streamy icon.png',
+    'Streamy.png',
+    'icon.png',
+    'logo.png'
+  ];
+
+  function buildFallback(el){
+    const fb = el.querySelector('.brand-fallback');
+    if (fb) fb.hidden = false;
+  }
+
+  function tryIcon(el, i = 0){
+    if (!el) return;
+    if (i >= iconNames.length){
+      buildFallback(el);
+      return;
+    }
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => {
+      el.innerHTML = '';
+      el.appendChild(img);
+      if (el.id === 'brandMark'){
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.href = iconNames[i];
+        document.head.appendChild(link);
+      }
+    };
+    img.onerror = () => tryIcon(el, i + 1);
+    img.src = iconNames[i];
+  }
+
+  tryIcon(document.getElementById('brandMark'));
+  tryIcon(document.getElementById('brandMarkFoot'));
+
+  /* waveforms */
+  document.querySelectorAll('[data-wave]').forEach(el => {
+    const count = Math.max(4, Number(el.dataset.wave) || 16);
+    const seed = Number(el.dataset.seed) || 1;
+    let html = '';
+    for (let i = 0; i < count; i++){
+      const h = 30 + Math.abs(Math.sin((i + seed) * 0.72)) * 58 + (i % 4 === 0 ? 8 : 0);
+      html += `<i style="--h:${Math.min(94, Math.round(h))}%;--d:${(i * 0.045).toFixed(2)}s"></i>`;
+    }
+    el.innerHTML = html;
+  });
+
+  /* header state */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 16);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* faq accordion */
+  const faqs = [...document.querySelectorAll('details.faq')];
+  faqs.forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      faqs.forEach(other => {
+        if (other !== d) other.open = false;
+      });
+    });
+  });
+
+  /* drag to scroll the screenshots */
+  const shots = document.getElementById('shots');
+  if (shots){
+    let down = false, startX = 0, startLeft = 0;
+
+    shots.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      down = true;
+      startX = e.clientX;
+      startLeft = shots.scrollLeft;
+      shots.setPointerCapture(e.pointerId);
+      shots.style.cursor = 'grabbing';
+    });
+
+    shots.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      shots.scrollLeft = startLeft - (e.clientX - startX);
+    });
+
+    const stop = () => { down = false; shots.style.cursor = ''; };
+    shots.addEventListener('pointerup', stop);
+    shots.addEventListener('pointercancel', stop);
+  }
+})();
+</script>
+</body>
+</html>
