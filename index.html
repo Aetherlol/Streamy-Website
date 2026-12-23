@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#070102" />
 <title>Streamy</title>
-<meta name="description" content="Streamy is a small Android music player with waveform covers, offline downloads, and no ads. APK is 53.31 MB." />
+<meta name="description" content="Streamy is a small Android music player with live lyrics, offline downloads and no ads." />
 <meta property="og:title" content="Streamy" />
-<meta property="og:description" content="Small Android music player. Waveform covers, offline downloads, no ads." />
+<meta property="og:description" content="Android music player with live lyrics, offline downloads and no ads." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
 <style>
   :root{
     --accent:#ff2d55;
+    --rgb:255,45,85;
     --accent-2:#ff5a7a;
     --text:#ffffff;
     --muted:#b9a4a8;
@@ -30,9 +31,10 @@
     font-family:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     color:var(--text);
     background:
-      radial-gradient(900px 620px at 8% -10%, rgba(255,45,85,.26), transparent 62%),
-      radial-gradient(820px 560px at 105% 4%, rgba(127,29,29,.38), transparent 58%),
-      linear-gradient(180deg,#2b050a 0%, #150406 40%, #070102 100%);
+      radial-gradient(900px 620px at 8% -10%, rgba(var(--rgb),.26), transparent 62%),
+      radial-gradient(820px 560px at 105% 4%, rgba(var(--rgb),.16), transparent 58%),
+      linear-gradient(180deg,rgba(var(--rgb),.13) 0%, #100406 40%, #070102 100%);
+    background-color:#070102;
     min-height:100vh;
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
@@ -112,7 +114,7 @@
     transition:transform .18s, box-shadow .18s;
     white-space:nowrap;
   }
-  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,45,85,.4)}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(var(--rgb),.4)}
   .nav-cta svg.i{font-size:15px}
 
   .btn{
@@ -125,9 +127,9 @@
   .btn svg.i{font-size:18px}
   .btn.primary{
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
-    color:#fff;box-shadow:0 14px 34px rgba(255,45,85,.32);
+    color:#fff;box-shadow:0 14px 34px rgba(var(--rgb),.32);
   }
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(255,45,85,.46)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(var(--rgb),.46)}
   .btn.ghost{
     background:rgba(255,255,255,.06);
     border:1px solid rgba(255,255,255,.13);
@@ -237,7 +239,7 @@
     overflow:hidden;
     display:flex;flex-direction:column;
     background:
-      radial-gradient(520px 380px at 12% -6%, rgba(255,45,85,.28), transparent 62%),
+      radial-gradient(520px 380px at 12% -6%, rgba(var(--rgb),.28), transparent 62%),
       linear-gradient(180deg,#2b050a 0%,#140406 46%,#070102 100%);
     font-size:11px;
   }
@@ -448,7 +450,7 @@
   .p-nav-item.active{
     background:linear-gradient(135deg,var(--accent),var(--accent-2));
     color:#fff;
-    box-shadow:0 6px 16px rgba(255,45,85,.4);
+    box-shadow:0 6px 16px rgba(var(--rgb),.4);
   }
 
   section{padding:96px 0}
@@ -481,9 +483,9 @@
   .feat-ico{
     width:40px;height:40px;border-radius:13px;
     display:grid;place-items:center;
-    background:rgba(255,45,85,.16);
-    border:1px solid rgba(255,45,85,.3);
-    color:#ff8098;
+    background:rgba(var(--rgb),.16);
+    border:1px solid rgba(var(--rgb),.3);
+    color:var(--accent-2);
     margin-bottom:16px;
   }
   .feat-ico svg.i{font-size:19px}
@@ -512,7 +514,7 @@
     color:var(--muted-2);
     letter-spacing:.02em;
   }
-  .shot-label b{color:#ff8098;font-weight:700}
+  .shot-label b{color:var(--accent-2);font-weight:700}
   .shots-hint{
     text-align:center;
     font-size:12.5px;
@@ -556,7 +558,7 @@
     margin-top:6px;
     font-family:var(--mono);
     font-size:12px;
-    color:#ff8098;
+    color:var(--accent-2);
     letter-spacing:.04em;
     text-transform:uppercase;
   }
@@ -627,7 +629,7 @@
     font-size:15.5px;font-weight:800;letter-spacing:-.02em;
   }
   details.faq summary::-webkit-details-marker{display:none}
-  details.faq summary svg.i{font-size:17px;color:#ff8098;transition:transform .25s}
+  details.faq summary svg.i{font-size:17px;color:var(--accent-2);transition:transform .25s}
   details.faq[open] summary svg.i{transform:rotate(180deg)}
   details.faq .body{
     padding:0 22px 20px;
@@ -724,6 +726,59 @@
     }
     .reveal{opacity:1;transform:none}
   }
+
+  .h2{margin:0 0 14px;font-size:clamp(28px,4vw,44px);line-height:1.02;letter-spacing:-.05em;font-weight:900}
+  .sub-p{margin:0 0 26px;font-size:16.5px;line-height:1.65;color:#bda8ac;max-width:440px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .swatches{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-size:12.5px;font-weight:700;color:var(--muted-2)}
+  .swatches button{width:26px;height:26px;padding:0;border-radius:50%;background:var(--c);border:2px solid transparent;transition:transform .2s}
+  .swatches button:hover{transform:scale(1.2)}
+  .swatches button[aria-pressed="true"]{border-color:#fff}
+
+  .p-nav-item{cursor:pointer}
+  .p-play,.p-quick{cursor:pointer}
+  .hero .p-body{animation:fadein .3s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+  .np{text-align:center;padding-top:6px}
+  .np .np-art{width:180px;height:180px;margin:0 auto 14px;border-radius:28px}
+  .np b{display:block;font-size:18px}.np small{color:#a29497}
+  .np .np-line{margin:18px 0 0;font-size:16px;font-weight:900;min-height:42px}
+  .np .np-bar{height:4px;margin-top:14px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+  .np .np-bar i{display:block;height:100%;background:var(--accent-2);transition:width .4s linear}
+
+  .lyric-card{height:380px;overflow:hidden;position:relative;border-radius:30px;padding:0 30px;
+    background:linear-gradient(160deg,rgba(var(--rgb),.45),rgba(0,0,0,.4));border:1px solid rgba(255,255,255,.1);
+    -webkit-mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+  .lyric-track{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .lyric-track button{display:block;width:100%;height:62px;padding:0;text-align:left;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-.04em;
+    opacity:.3;transform:scale(.92);transform-origin:left;transition:.35s}
+  .lyric-track button.on{opacity:1;transform:none}
+
+  .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .pick span{width:58px;font-size:12.5px;font-weight:800;color:var(--muted-2)}
+  .pick button{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);font-size:13px;font-weight:800}
+  .pick button[aria-pressed="true"]{background:var(--accent)}
+  .pcard{text-align:center;padding:34px 24px;border-radius:32px;background:var(--banner,linear-gradient(135deg,#ff7a18,#af002d));transition:background .3s}
+  .ring{width:132px;height:132px;margin:0 auto 14px;position:relative;overflow:hidden;border-radius:50%;display:grid;place-items:center;transition:border-radius .3s}
+  .spin{position:absolute;inset:-35%;background:var(--frame,conic-gradient(red,yellow,lime,cyan,blue,magenta,red));animation:turn 3.5s linear infinite}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  .face{position:relative;width:116px;height:116px;display:grid;place-items:center;background:#230a10;font-size:46px;font-weight:900;border-radius:inherit}
+  .pc-name{font-size:32px;font-weight:900;letter-spacing:-.05em}
+  .pc-status{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12px;font-weight:800}
+  .pc-bio{margin:10px 0 14px;font-size:14px}
+  .pc-vibes i{display:inline-block;margin:0 3px;padding:5px 12px;border-radius:99px;background:rgba(0,0,0,.35);font-style:normal;font-size:12px;font-weight:800}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);margin-bottom:14px}
+
+  .dock{display:none;position:fixed;left:16px;right:16px;bottom:14px;z-index:130;justify-content:center;align-items:center;gap:8px;
+    padding:15px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent-2));font-weight:900;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .3s,visibility .3s}
+  .dock.hide{transform:translateY(120%);visibility:hidden}
+
+  @media (max-width:860px){.duo{grid-template-columns:1fr;gap:30px}.steps{grid-template-columns:1fr}}
+  @media (max-width:680px){.dock{display:flex}footer{padding-bottom:110px}.swatches{justify-content:center}}
+  @media (max-width:1040px){.swatches{justify-content:center}}
 </style>
 </head>
 <body>
@@ -766,6 +821,7 @@
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#features">Features</a>
+      <a href="#lyrics">Lyrics</a>
       <a href="#screens">Screens</a>
       <a href="#pricing">Pricing</a>
       <a href="#download">Download</a>
@@ -784,12 +840,12 @@
       <h1 class="reveal">Music without the<br><em>monthly bill.</em></h1>
 
       <p class="lede reveal">
-        Streamy is a small Android music player. Waveform covers, offline downloads, no ads.
+        Streamy is a small Android music player with live lyrics, offline downloads and no ads.
         Open it, pick a song, press play.
       </p>
 
       <div class="hero-cta reveal">
-        <a class="btn primary" href="https://www.dropbox.com/scl/fi/q7rjjtya1kvobrt2e769b/streamy-1.0.0.apk?rlkey=678si5dkqdw38mdhuv88selr7&st=toasu82c&dl=1">
+        <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/atwmxgmdow0s860nyy1qo/streamy-1.1.0.apk?rlkey=qu56ixfx6xqu0wevjz79unh86&st=qiehtxwx&dl=1">
           <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
           Download APK
         </a>
@@ -799,10 +855,19 @@
         </a>
       </div>
 
+      <div class="swatches reveal" aria-label="Try a theme colour">
+        <span>Try a theme</span>
+        <button style="--c:#ff2d55" data-c="255,45,85" data-a="#ff2d55" data-b="#ff5a7a" aria-label="Red"></button>
+        <button style="--c:#8b5cf6" data-c="139,92,246" data-a="#7c3aed" data-b="#a78bfa" aria-label="Purple"></button>
+        <button style="--c:#0ea5e9" data-c="14,165,233" data-a="#0284c7" data-b="#38bdf8" aria-label="Blue"></button>
+        <button style="--c:#10b981" data-c="16,185,129" data-a="#059669" data-b="#34d399" aria-label="Green"></button>
+        <button style="--c:#f59e0b" data-c="245,158,11" data-a="#d97706" data-b="#fbbf24" aria-label="Gold"></button>
+      </div>
+
       <div class="facts reveal">
-        <span>v1.0.0</span>
+        <span>v1.1</span>
         <span>53.31 MB</span>
-        <span>Android 8.0+</span>
+        <span>Android 9+</span>
         <span>works offline</span>
       </div>
     </div>
@@ -897,40 +962,87 @@
 
     <div class="feat-grid">
       <article class="feat reveal">
-        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-cloud-off"/></svg></div>
-        <h3>Downloads work offline</h3>
-        <p>Save a track once and it stays on your phone. Fine on flights, in the subway, or when your data runs out.</p>
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-mic"/></svg></div>
+        <h3>Live lyrics</h3>
+        <p>Lines light up as they are sung, in the player and in your notification.</p>
       </article>
 
       <article class="feat reveal">
-        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-wave"/></svg></div>
-        <h3>Covers that move</h3>
-        <p>Covers are drawn as waveforms and bounce while the song plays. Better than a blank grey square.</p>
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-cloud-off"/></svg></div>
+        <h3>Offline downloads</h3>
+        <p>Save a track once and play it on flights, in the subway, or with no data left.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div>
+        <h3>Songs, artists, people</h3>
+        <p>Search all three, open an artist, and keep loading more results.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg></div>
+        <h3>Playlists with your own covers</h3>
+        <p>Name it, pick a colour and symbol, or let the album art fill it.</p>
+      </article>
+
+      <article class="feat reveal">
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg></div>
+        <h3>Profiles worth showing</h3>
+        <p>Frames, shapes, banners, a status and an anthem. Friends can look you up.</p>
       </article>
 
       <article class="feat reveal">
         <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></div>
-        <h3>Browse by mood</h3>
-        <p>Pick something like late night drive or focus beats and get a list to start from.</p>
+        <h3>Themes</h3>
+        <p>Change the accent colour, background and font until it feels like yours.</p>
       </article>
 
       <article class="feat reveal">
-        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-heart"/></svg></div>
-        <h3>Liked songs</h3>
-        <p>Tap the heart and it goes to Liked Songs. Build your own playlists from there.</p>
+        <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg></div>
+        <h3>Sleep timer</h3>
+        <p>Fall asleep to music and let it stop by itself.</p>
       </article>
 
       <article class="feat reveal">
         <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></div>
-        <h3>Opens fast</h3>
-        <p>No quiz, no six screens before the home page. It opens straight to your music.</p>
+        <h3>Autoplay and data saver</h3>
+        <p>Keep similar songs coming, or use smaller streams on mobile data.</p>
       </article>
 
       <article class="feat reveal">
         <div class="feat-ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
         <h3>No ads</h3>
-        <p>No audio ads, no banners, no sign in to keep listening. A song ends and the next one starts.</p>
+        <p>No audio ads and no banners. A song ends and the next one starts.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="lyrics">
+  <div class="wrap duo">
+    <div class="reveal">
+      <h2 class="h2">Lyrics that keep up.</h2>
+      <p class="sub-p">The line being sung stays bright while the rest fades back. Tap any line to jump there. Try it.</p>
+    </div>
+    <div class="lyric-card reveal" id="lyricCard" aria-label="Lyrics demo"></div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap duo flip">
+    <div class="reveal">
+      <h2 class="h2">Make it look like you.</h2>
+      <p class="sub-p">A small taste of the profile editor. Tap around.</p>
+      <div class="pick" data-pick="shape"><span>Shape</span><button>Circle</button><button>Squircle</button><button>Gem</button><button>Leaf</button></div>
+      <div class="pick" data-pick="frame"><span>Frame</span><button>Rainbow</button><button>Gold</button><button>Neon</button><button>Fire</button></div>
+      <div class="pick" data-pick="banner"><span>Banner</span><button>Sunset</button><button>Ocean</button><button>Forest</button><button>Candy</button></div>
+    </div>
+    <div class="pcard reveal" id="pcard">
+      <div class="ring"><div class="spin"></div><div class="face">S</div></div>
+      <div class="pc-name">sam</div>
+      <div class="pc-status">night listener</div>
+      <div class="pc-bio">mostly here for slow songs</div>
+      <div class="pc-vibes"><i>Indie</i><i>Lo-fi</i><i>OPM</i></div>
     </div>
   </div>
 </section>
@@ -1096,7 +1208,7 @@
                   <svg class="i" viewBox="0 0 24 24"><use href="#i-power"/></svg>
                   Log out
                 </div>
-                <span class="p-saved">saved on this device</span>
+                <span class="p-saved">Saved to your account</span>
               </div>
             </div>
             <div class="p-nav">
@@ -1179,11 +1291,11 @@
         </p>
 
         <div class="dl-buttons">
-          <a class="btn primary" href="https://www.dropbox.com/scl/fi/q7rjjtya1kvobrt2e769b/streamy-1.0.0.apk?rlkey=678si5dkqdw38mdhuv88selr7&st=toasu82c&dl=1">
+          <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/atwmxgmdow0s860nyy1qo/streamy-1.1.0.apk?rlkey=qu56ixfx6xqu0wevjz79unh86&st=qiehtxwx&dl=1">
             <svg class="i" viewBox="0 0 24 24"><use href="#i-android"/></svg>
             <span class="t">
               <b>Download APK</b>
-              <small>Android 8.0+, 53.31 MB</small>
+              <small>Android 9+, 53.31 MB</small>
             </span>
           </a>
 
@@ -1211,14 +1323,24 @@
           <span class="tag">ANDROID</span>
         </div>
         <div class="rows">
-          <div class="row"><span>Version</span><b>1.0.0</b></div>
+          <div class="row"><span>Version</span><b data-version>1.1</b></div>
           <div class="row"><span>Size</span><b>53.31 MB</b></div>
-          <div class="row"><span>Requires</span><b>Android 8.0+</b></div>
+          <div class="row"><span>Requires</span><b>Android 9+</b></div>
           <div class="row"><span>File type</span><b>APK</b></div>
           <div class="row"><span>Updated</span><b>2026</b></div>
           <div class="row"><span>Sign in</span><b>optional</b></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" style="padding-top:0">
+  <div class="wrap">
+    <div class="steps">
+      <div class="feat reveal"><b class="num">1</b><h3>Download</h3><p>Tap Download APK on your Android phone.</p></div>
+      <div class="feat reveal"><b class="num">2</b><h3>Allow the install</h3><p>If Android asks, allow your browser or file app to install it.</p></div>
+      <div class="feat reveal"><b class="num">3</b><h3>Press play</h3><p>Open Streamy. Sign in only if you want your library saved.</p></div>
     </div>
   </div>
 </section>
@@ -1262,11 +1384,11 @@
 
       <details class="faq reveal">
         <summary>
-          Can I add my own MP3s?
+          Are there lyrics?
           <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
         </summary>
         <div class="body">
-          Yep. Pick a file from your phone and it shows up in Downloads with the same player and waveform cover.
+          Yes, when the song has them. Timed lyrics follow along in the player and can show in your notification.
         </div>
       </details>
 
@@ -1276,7 +1398,7 @@
           <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
         </summary>
         <div class="body">
-          Android 8.0 and newer. The APK is 53.31 MB. iPhone and Windows builds aren't ready yet.
+          Android 9 and newer. The APK is 53.31 MB. iPhone and Windows builds aren't ready yet.
         </div>
       </details>
 
@@ -1297,7 +1419,7 @@
   <h2>Give it a try.</h2>
   <p>If you don't like it, uninstall it. There's no account to cancel and no trial to remember.</p>
   <div class="hero-cta">
-    <a class="btn primary" href="https://www.dropbox.com/scl/fi/q7rjjtya1kvobrt2e769b/streamy-1.0.0.apk?rlkey=678si5dkqdw38mdhuv88selr7&st=toasu82c&dl=1">
+    <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/atwmxgmdow0s860nyy1qo/streamy-1.1.0.apk?rlkey=qu56ixfx6xqu0wevjz79unh86&st=qiehtxwx&dl=1">
       <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
       Download APK
     </a>
@@ -1307,6 +1429,10 @@
     </a>
   </div>
 </section>
+
+<a class="dock" id="dock" data-apk href="#download">
+  <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download Streamy <span data-version>1.1</span>
+</a>
 
 <footer>
   <div class="wrap">
@@ -1329,12 +1455,13 @@
           <a href="#pricing">Pricing</a>
           <a href="#download">Download</a>
           <a href="#faq">FAQ</a>
+          <a href="https://github.com/Aetherlol/Streamy">Source code (GPL-3.0)</a>
         </div>
         <div class="foot-col">
           <h4>Build</h4>
-          <span>version 1.0.0</span>
+          <span>version 1.1</span>
           <span>53.31 MB</span>
-          <span>Android 8.0+</span>
+          <span>Android 9+</span>
           <span>updated 2026</span>
         </div>
       </div>
@@ -1392,16 +1519,113 @@
 
   document.querySelectorAll('[data-brand]').forEach(loadBrand);
 
+  // ---- change these when you release a new build ----
+  const APP = {
+    version: '1.1',
+    apk: 'https://www.dropbox.com/scl/fi/atwmxgmdow0s860nyy1qo/streamy-1.1.0.apk?rlkey=qu56ixfx6xqu0wevjz79unh86&st=qiehtxwx&dl=1'
+  };
+  document.querySelectorAll('[data-apk]').forEach(a => a.href = APP.apk);
+  document.querySelectorAll('[data-version]').forEach(e => e.textContent = APP.version);
+
+  // album art in the mockups
+  const art = [['#f97316','#be185d'],['#6366f1','#0ea5e9'],['#10b981','#064e3b'],['#ec4899','#6d28d9'],['#f59e0b','#7f1d1d']];
   document.querySelectorAll('[data-wave]').forEach(el => {
-    const count = Math.max(4, Number(el.dataset.wave) || 12);
-    const seed = Number(el.dataset.seed) || 1;
-    let html = '';
-    for (let k = 0; k < count; k++){
-      const h = 30 + Math.abs(Math.sin((k + seed) * 0.72)) * 58 + (k % 4 === 0 ? 8 : 0);
-      html += `<i style="--h:${Math.min(94, Math.round(h))}%;--d:${(k * 0.045).toFixed(2)}s"></i>`;
-    }
-    el.innerHTML = html;
+    const [a, b] = art[Number(el.dataset.seed) % art.length];
+    const box = el.closest('.p-feat') || el.parentElement;
+    box.style.background = `radial-gradient(circle at 75% 25%, rgba(255,255,255,.35), transparent 22%), linear-gradient(145deg, ${a}, ${b})`;
+    (el.closest('.p-feat-wave') || el).remove();
   });
+
+  // ---- the phone at the top really works ----
+  const lines = ['City lights are fading slow', 'I keep the window down', 'Your song is on the radio', 'We take the long way round',
+    'No need to say a word tonight', 'The road already knows', 'So let it play until it’s light', 'And leave the volume low'];
+  const phone = document.querySelector('.hero .phone-screen');
+  const body = phone.querySelector('.p-body');
+  const tabs = [...phone.querySelectorAll('.p-nav-item')];
+  const views = [...document.querySelectorAll('.shot .p-body')].map(e => e.innerHTML);
+  let step = 0, current = 0;
+  const show = i => {
+    body.innerHTML = views[i];
+    body.style.animation = 'none'; void body.offsetWidth; body.style.animation = '';
+    tabs.forEach((t, k) => t.classList.toggle('active', k === i));
+    current = i;
+  };
+  tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+  body.addEventListener('click', e => {
+    if (!e.target.closest('.p-play, .p-quick')) return;
+    current = -1;
+    body.innerHTML = '<div class="np"><div class="np-art" style="background:linear-gradient(145deg,#ec4899,#6d28d9)"></div>'
+      + '<b>Pool Lights</b><small>Kite Club</small><div class="np-line"></div><div class="np-bar"><i></i></div></div>';
+    paint();
+  });
+
+  // ---- lyrics demo ----
+  const card = document.getElementById('lyricCard');
+  const track = document.createElement('div');
+  track.className = 'lyric-track';
+  lines.forEach((text, i) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.onclick = () => { step = i; paint(); };
+    track.appendChild(b);
+  });
+  card.appendChild(track);
+  function paint(){
+    const i = step % lines.length;
+    [...track.children].forEach((c, k) => c.classList.toggle('on', k === i));
+    track.style.transform = `translateY(${160 - i * 62}px)`;
+    if (current === -1){
+      body.querySelector('.np-line').textContent = '♪ ' + lines[i];
+      body.querySelector('.np-bar i').style.width = `${(i + 1) / lines.length * 100}%`;
+    }
+  }
+  paint();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { step++; paint(); }, 2200);
+
+  // ---- theme colours ----
+  const swatches = [...document.querySelectorAll('.swatches button')];
+  const theme = b => {
+    const root = document.documentElement.style;
+    root.setProperty('--rgb', b.dataset.c); root.setProperty('--accent', b.dataset.a); root.setProperty('--accent-2', b.dataset.b);
+    swatches.forEach(x => x.setAttribute('aria-pressed', x === b));
+  };
+  swatches.forEach(b => b.onclick = () => theme(b));
+  theme(swatches[0]);
+
+  // ---- profile demo ----
+  const pcard = document.getElementById('pcard');
+  const ring = pcard.querySelector('.ring');
+  const looks = {
+    shape: ['50%', '30%', '0', '50% 8% 50% 8%'],
+    frame: ['conic-gradient(red,yellow,lime,cyan,blue,magenta,red)', 'conic-gradient(#ffd700,#8a6d00,#fff3b0,#8a6d00,#ffd700)',
+      'linear-gradient(135deg,#00f5ff,#ff00e5)', 'linear-gradient(#ffe259,#ff512f,#8e0e00)'],
+    banner: ['linear-gradient(135deg,#ff7a18,#af002d)', 'linear-gradient(135deg,#1e3a8a,#0ea5e9)',
+      'linear-gradient(135deg,#11998e,#0b3d2e)', 'linear-gradient(135deg,#ff5f9e,#6a3093)']
+  };
+  document.querySelectorAll('.pick').forEach(row => {
+    const kind = row.dataset.pick, buttons = [...row.querySelectorAll('button')];
+    const choose = i => {
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      const v = looks[kind][i];
+      if (kind === 'frame') pcard.style.setProperty('--frame', v);
+      if (kind === 'banner') pcard.style.setProperty('--banner', v);
+      if (kind === 'shape'){
+        const gem = v === '0' ? 'polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)' : '';
+        for (const el of [ring, ring.querySelector('.face')]){ el.style.borderRadius = v; el.style.clipPath = gem; }
+      }
+    };
+    buttons.forEach((b, i) => b.onclick = () => choose(i));
+    choose(0);
+  });
+
+  // the phone-width download button steps aside near the other ones
+  const dock = document.getElementById('dock');
+  const busy = new Set();
+  const watch = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? busy.add(e.target) : busy.delete(e.target));
+    dock.classList.toggle('hide', busy.size > 0);
+  });
+  document.querySelectorAll('.hero-cta, .dl').forEach(e => watch.observe(e));
 
   const nav = document.getElementById('nav');
   let ticking = false;
