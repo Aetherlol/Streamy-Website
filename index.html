@@ -77,6 +77,12 @@
     display:none;
     overflow:hidden;flex:none;
   }
+  /* slides the name over, then the icon springs out */
+  .brand-mark.pop{display:block;animation:icon-pop .7s cubic-bezier(.34,1.56,.64,1) .15s both}
+  @keyframes icon-pop{
+    from{width:0;margin-right:-10px;opacity:0;transform:scale(0) rotate(-25deg)}
+    to{width:34px;margin-right:0;opacity:1;transform:none}
+  }
   .brand-img{
     position:absolute;inset:0;
     width:100%;height:100%;
@@ -1477,8 +1483,9 @@
       img.decoding = 'async';
       img.className = 'brand-img';
       img.onload = () => {
-        el.appendChild(img);
-        el.style.display = 'block';
+        // wait until the picture is fully ready, so it doesn't pop in half drawn
+        const show = () => { el.appendChild(img); el.classList.add('pop'); };
+        img.decode ? img.decode().then(show, show) : show();
         if (!document.querySelector('link[rel="icon"]')){
           const link = document.createElement('link');
           link.rel = 'icon';
