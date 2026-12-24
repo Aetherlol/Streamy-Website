@@ -21,7 +21,7 @@
     --text:#ffffff;
     --muted:#b9a4a8;
     --muted-2:#8b787b;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --mono:'Inter',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   }
 
   *{box-sizing:border-box}
@@ -77,6 +77,7 @@
     display:none;
     overflow:hidden;flex:none;
   }
+  /* slides the name over, then the icon springs out */
   .brand-mark.pop{display:block;animation:icon-pop .7s cubic-bezier(.34,1.56,.64,1) .15s both}
   @keyframes icon-pop{
     from{width:0;margin-right:-10px;opacity:0;transform:scale(0) rotate(-25deg)}
@@ -771,6 +772,78 @@
   @media (max-width:860px){.duo{grid-template-columns:1fr;gap:30px}.steps{grid-template-columns:1fr}}
   @media (max-width:680px){.dock{display:flex}footer{padding-bottom:110px}.swatches{justify-content:center}}
   @media (max-width:1040px){.swatches{justify-content:center}}
+
+  /* ---- mockups of the current app ---- */
+  .art{display:block;width:100%;height:100%}
+  .p-burger{position:absolute;right:14px;top:40px;z-index:7;width:31px;height:31px;border-radius:11px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;padding-right:8px;
+    border:1.5px solid var(--accent);background:linear-gradient(145deg,rgba(var(--rgb),.45),#15090b)}
+  .p-burger i{display:block;height:2px;width:14px;border-radius:2px;background:#fff}
+  .p-burger i:nth-child(2){width:9px}
+  .p-greeting.grad{padding-right:40px;background:linear-gradient(100deg,#fff 45%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%}
+  .p-h.bar{display:flex;align-items:center;gap:6px}
+  .p-h.bar::before{content:"";width:3px;height:13px;border-radius:3px;background:var(--accent)}
+  .p-row{display:flex;gap:9px;white-space:nowrap}
+  .p-off{width:66px;flex:none}.p-off .art{height:66px;border-radius:15px}
+  .p-off b,.p-rec b{display:block;margin-top:5px;font-size:9.5px;overflow:hidden;text-overflow:ellipsis}
+  .p-rec{width:96px;flex:none}.p-rec .art{height:84px;border-radius:17px}
+  .p-rec small{display:block;font-size:8.5px;color:#a29497;overflow:hidden;text-overflow:ellipsis}
+  .p-feat2{position:relative;height:114px;margin-top:12px;border-radius:24px;overflow:hidden;padding:11px;display:flex;flex-direction:column;justify-content:space-between}
+  .p-feat2>.art{position:absolute;inset:0}
+  .p-feat2::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
+  .p-feat2 .p-badge,.p-feat2 .p-feat-row{z-index:2}
+  .p-miniplayer{position:relative;flex:none;margin:6px 10px 0;padding:6px 10px 8px 6px;border-radius:19px;display:flex;align-items:center;gap:8px;background:#3a1118;overflow:hidden}
+  .p-miniplayer u{position:absolute;left:0;bottom:0;height:2px;width:38%;background:#fff}
+  .p-miniplayer svg.i{font-size:14px}
+  .p-round{width:33px;height:33px;border-radius:50%;overflow:hidden;flex:none}
+  .p-mt{flex:1;min-width:0}.p-mt b{display:block;font-size:10.5px}.p-mt small{display:block;font-size:9px;color:#c9b5b8}
+  .p-eq{display:flex;align-items:flex-end;gap:2px;height:12px}.p-eq i{width:2.5px;border-radius:2px;background:#fff;height:100%}.p-eq i:nth-child(2){height:55%}.p-eq i:nth-child(3){height:80%}
+  .phone-screen .p-nav{display:flex;gap:2px;margin:6px 10px 10px;padding:4px;border-radius:26px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12)}
+  .phone-screen .p-nav-item{flex:1;min-width:0;height:39px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:5px;padding:0;margin:0;border-radius:21px;box-shadow:none;transition:flex-grow .35s,background .35s}
+  .phone-screen .p-nav-item span{display:none;font-size:10px;font-weight:800}
+  .phone-screen .p-nav-item.active{flex:2.5;background:linear-gradient(100deg,var(--accent),var(--accent-2))}
+  .phone-screen .p-nav-item.active span{display:inline}
+  .phone-screen .p-nav-item svg.i{font-size:15px}
+  .p-seg{display:flex;gap:3px;padding:3px;margin:-6px 0 11px;border-radius:16px;background:rgba(255,255,255,.08)}
+  .p-seg span{flex:1;text-align:center;padding:6px 0;border-radius:13px;font-size:9.5px;font-weight:800}
+  .p-seg span.on{background:var(--accent)}
+  .p-stats{display:flex;gap:6px}.p-stats div{flex:1;text-align:center;padding:9px 0;border-radius:15px;background:rgba(255,255,255,.08)}
+  .p-stats b{display:block;font-size:14px}.p-stats small{font-size:8.5px;color:#a29497}
+  .phone-screen.tinted{background:linear-gradient(180deg,rgba(var(--rgb),.62),#0c0305 78%)}
+  .p-now{text-align:center;font-size:9px;font-weight:800;letter-spacing:.24em;margin:8px 0 34px}
+  .p-sleeve{position:relative;height:172px;margin-bottom:34px}
+  .p-front{position:absolute;left:0;top:0;width:172px;height:172px;border-radius:19px;overflow:hidden;box-shadow:0 18px 30px rgba(0,0,0,.55);z-index:2}
+  .p-front::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 40%,rgba(0,0,0,.85))}
+  .p-fplay{position:absolute;left:11px;top:11px;z-index:2;font-size:19px}
+  .p-ft{position:absolute;left:12px;bottom:11px;right:8px;z-index:2}.p-ft b{display:block;font-size:13.5px}.p-ft small{font-size:10px;color:#e6dadc}
+  .p-record{position:absolute;right:0;top:3px;width:166px;height:166px;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0c 0 3px,#202026 3px 4px);display:grid;place-items:center;animation:rec 9s linear infinite}
+  .p-record .art{width:86px;height:86px;border-radius:50%}
+  @keyframes rec{to{transform:rotate(360deg)}}
+  .p-seek{display:block;width:100%;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+  .p-seek line{stroke-opacity:.25}.p-seek circle{fill:#fff;stroke:none}
+  .p-times{display:flex;justify-content:space-between;font-size:8.5px;color:#c9b5b8}
+  .p-ctl{display:flex;align-items:center;justify-content:space-between;margin:12px 4px;font-size:15px}
+  .p-ctl svg.f{width:21px;height:21px;fill:#fff;display:block}
+  .p-ctl em{width:54px;height:54px;border-radius:19px;background:#fff;display:flex;align-items:center;justify-content:center;gap:5px}
+  .p-ctl em i{width:5px;height:19px;border-radius:2px;background:#0b0b0c}
+  .p-pills{display:flex;gap:6px}.p-pills span{flex:1;text-align:center;padding:8px 0;border-radius:99px;background:rgba(255,255,255,.12);font-size:9.5px;font-weight:800}
+  .p-lhead{display:flex;gap:9px;align-items:center;margin:6px 0 16px}
+  .p-lines{height:344px;display:flex;flex-direction:column;justify-content:center;gap:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
+  .p-lines p{margin:0}
+  .p-lines .far{font-size:17px;opacity:.22;filter:blur(1.4px)}
+  .p-lines .near{font-size:17px;opacity:.42;filter:blur(.7px)}
+  .p-lines .now{font-size:24px;color:rgba(255,255,255,.45);text-shadow:0 0 18px var(--accent)}
+  .p-lines .now span{color:#fff}
+  .p-mhead{margin:2px 0 14px}.p-mhead b{display:block;font-size:20px;font-weight:900;margin-top:8px}.p-mhead small{color:#c9b5b8;font-size:10px}
+  .p-face{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);font-size:19px;font-weight:900}
+  .p-mrow{display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:6px;border-radius:17px;background:rgba(255,255,255,.08)}
+  .p-mrow em{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;flex:none}
+  .p-mrow b{display:block;font-size:10.5px}.p-mrow small{display:block;font-size:8.5px;color:#a29497}
+  .p-lcardx{margin-top:11px;padding:11px 13px;border-radius:19px;background:rgba(255,255,255,.09)}.p-lcardx small{display:block;font-size:8px;font-weight:800;letter-spacing:.2em;margin-bottom:5px}.p-lcardx b{display:block;font-size:13px;line-height:1.45;opacity:.4}.p-lcardx b.on{opacity:1}
+  @media (prefers-reduced-motion: reduce){.p-record{animation:none}}
+  .np .p-now{margin:4px 0 24px}.np .p-sleeve{text-align:left}
+  .np .p-seek,.np .p-times,.np .p-pills{display:none}
+  .phone-screen:has(.np) .p-miniplayer,.phone-screen:has(.np) .p-nav,.phone-screen:has(.np) .p-burger{display:none}
+  .phone-screen:has(.np){background:linear-gradient(180deg,rgba(var(--rgb),.62),#0c0305 78%)}
 </style>
 </head>
 <body>
@@ -836,7 +909,7 @@
       </p>
 
       <div class="hero-cta reveal">
-        <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
+        <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/igxl6msds8onzi6ah7pzy/streamy-1.3.1.apk?rlkey=gmeuhxyfnpa68ux0m0bz5dz6o&st=sgwvn3zs&dl=1">
           <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
           Download APK
         </a>
@@ -864,7 +937,7 @@
         </div>
         <div class="fc-txt">
           <b>Now playing</b>
-          <small>Pool Lights</small>
+          <small>Night Bus Home</small>
         </div>
       </div>
 
@@ -881,57 +954,11 @@
       <div class="phone-stage" style="--s:1">
         <div class="phone">
           <div class="phone-screen">
-            <div class="p-notch"></div>
-            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
-
-            <div class="p-body">
-              <div class="p-greeting">Good evening, sam</div>
-              <div class="p-h">Available offline</div>
-
-              <div class="p-quick">
-                <div class="p-cover"><div class="wave" data-wave="12" data-seed="3"></div></div>
-                <div class="p-quick-title">Night Bus</div>
-              </div>
-
-              <div class="p-feat">
-                <div class="p-feat-wave"><div class="wave big" data-wave="24" data-seed="5"></div></div>
-                <span class="p-badge">FEATURED</span>
-                <div class="p-feat-row">
-                  <div style="min-width:0">
-                    <div class="p-feat-title">Pool Lights</div>
-                    <div class="p-feat-sub">Kite Club</div>
-                  </div>
-                  <div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
-                </div>
-              </div>
-
-              <div class="p-h">Because you like Kite Club</div>
-
-              <div class="p-mini-row">
-                <div class="p-mini">
-                  <div class="p-mini-cover"><div class="wave" data-wave="10" data-seed="2"></div></div>
-                </div>
-                <div class="p-mini">
-                  <div class="p-mini-cover"><div class="wave" data-wave="10" data-seed="8"></div></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-nav">
-              <div class="p-nav-item active">
-                <svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span>
-              </div>
-              <div class="p-nav-item">
-                <svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span>
-              </div>
-              <div class="p-nav-item">
-                <svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span>
-              </div>
-              <div class="p-nav-item">
-                <svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span>
-              </div>
-            </div>
-          </div>
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-burger"><i></i><i></i><i></i></div><div class="p-body"><div class="p-greeting grad">Good evening, sam</div><div class="p-h bar">Available offline</div><div class="p-row"><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#0f6b57"/><path d="M0 100L45 30L90 100Z" fill="#f4efe2"/><circle cx="76" cy="26" r="12" fill="#f25c3a"/></svg><b>Low Tide</b></div><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d3b8b"/><circle cx="50" cy="62" r="40" fill="#f2a12b"/><circle cx="50" cy="62" r="18" fill="#e9e2d0"/></svg><b>Paper Moon</b></div><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#6a2fb5"/><path d="M0 60Q25 35 50 60T100 60V100H0Z" fill="#ffc2d1"/><path d="M0 78Q25 55 50 78T100 78V100H0Z" fill="#160a24"/></svg><b>Slow Sunday</b></div></div><div class="p-feat2"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d3b8b"/><circle cx="50" cy="62" r="40" fill="#f2a12b"/><circle cx="50" cy="62" r="18" fill="#e9e2d0"/></svg><span class="p-badge">FEATURED</span><div class="p-feat-row"><div><div class="p-feat-title">Paper Moon</div><div class="p-feat-sub">Ines Vale</div></div><div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div></div></div><div class="p-h bar">Recommended for you</div><div class="p-row"><div class="p-rec"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#e9e2d0"/><rect x="18" width="22" height="100" fill="#2a1220"/><rect x="52" y="30" width="30" height="70" fill="#f22b46"/></svg><b>Second Floor</b><small>Teodoro</small></div><div class="p-rec"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg><b>Night Bus Home</b><small>The Lantern Club</small></div></div></div>
+<div class="p-miniplayer"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div><div class="p-eq"><i></i><i></i><i></i></div><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg><u></u></div><div class="p-nav"><div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div></div>
+</div>
         </div>
       </div>
     </div>
@@ -1036,68 +1063,28 @@
   <div class="wrap">
     <div class="sec-head center reveal">
       <h2>What it looks like.</h2>
-      <p>Home, search, library, profile. Drag or swipe through them.</p>
+      <p>Home, search, library, profile, the player, lyrics and the menu. Drag or swipe through them.</p>
     </div>
   </div>
 
   <div class="shots" id="shots">
-
     <div class="shot reveal">
-      <div class="phone-stage">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="p-notch"></div>
-            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
-            <div class="p-body">
-              <div class="p-greeting">Good evening, sam</div>
-              <div class="p-h">Available offline</div>
-              <div class="p-quick">
-                <div class="p-cover"><div class="wave" data-wave="12" data-seed="3"></div></div>
-                <div class="p-quick-title">Night Bus</div>
-              </div>
-              <div class="p-feat">
-                <div class="p-feat-wave"><div class="wave big" data-wave="24" data-seed="5"></div></div>
-                <span class="p-badge">FEATURED</span>
-                <div class="p-feat-row">
-                  <div style="min-width:0">
-                    <div class="p-feat-title">Pool Lights</div>
-                    <div class="p-feat-sub">Kite Club</div>
-                  </div>
-                  <div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
-                </div>
-              </div>
-              <div class="p-h">Because you like Kite Club</div>
-              <div class="p-mini-row">
-                <div class="p-mini"><div class="p-mini-cover"><div class="wave" data-wave="10" data-seed="2"></div></div></div>
-                <div class="p-mini"><div class="p-mini-cover"><div class="wave" data-wave="10" data-seed="8"></div></div></div>
-              </div>
-            </div>
-            <div class="p-nav">
-              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-burger"><i></i><i></i><i></i></div><div class="p-body"><div class="p-greeting grad">Good evening, sam</div><div class="p-h bar">Available offline</div><div class="p-row"><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#0f6b57"/><path d="M0 100L45 30L90 100Z" fill="#f4efe2"/><circle cx="76" cy="26" r="12" fill="#f25c3a"/></svg><b>Low Tide</b></div><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d3b8b"/><circle cx="50" cy="62" r="40" fill="#f2a12b"/><circle cx="50" cy="62" r="18" fill="#e9e2d0"/></svg><b>Paper Moon</b></div><div class="p-off p-quick"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#6a2fb5"/><path d="M0 60Q25 35 50 60T100 60V100H0Z" fill="#ffc2d1"/><path d="M0 78Q25 55 50 78T100 78V100H0Z" fill="#160a24"/></svg><b>Slow Sunday</b></div></div><div class="p-feat2"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#1d3b8b"/><circle cx="50" cy="62" r="40" fill="#f2a12b"/><circle cx="50" cy="62" r="18" fill="#e9e2d0"/></svg><span class="p-badge">FEATURED</span><div class="p-feat-row"><div><div class="p-feat-title">Paper Moon</div><div class="p-feat-sub">Ines Vale</div></div><div class="p-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div></div></div><div class="p-h bar">Recommended for you</div><div class="p-row"><div class="p-rec"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#e9e2d0"/><rect x="18" width="22" height="100" fill="#2a1220"/><rect x="52" y="30" width="30" height="70" fill="#f22b46"/></svg><b>Second Floor</b><small>Teodoro</small></div><div class="p-rec"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg><b>Night Bus Home</b><small>The Lantern Club</small></div></div></div>
+<div class="p-miniplayer"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div><div class="p-eq"><i></i><i></i><i></i></div><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg><u></u></div><div class="p-nav"><div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div></div>
+</div>
+      </div></div>
       <span class="shot-label"><b>01</b> home</span>
     </div>
-
     <div class="shot reveal">
-      <div class="phone-stage">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="p-notch"></div>
-            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
-            <div class="p-body">
-              <div class="p-greeting">Search</div>
-              <div class="p-search">
-                <svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg>
-                Songs, artists, vibes...
-              </div>
-              <div class="p-h">Browse all</div>
-              <div class="p-browse">
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-burger"><i></i><i></i><i></i></div><div class="p-body"><div class="p-greeting grad">Search</div><div class="p-search"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg> Songs, vibes…</div><div class="p-seg"><span class="on">Music</span><span class="">Artists</span><span class="">People</span></div><div class="p-seg"><span class="on">Songs</span><span class="">Videos</span></div><div class="p-h bar">Browse all</div><div class="p-browse">
                 <div class="p-bcard p-b1">Chill vibes<svg class="i" viewBox="0 0 24 24"><use href="#i-leaf"/></svg></div>
                 <div class="p-bcard p-b2">Hip hop hits<svg class="i" viewBox="0 0 24 24"><use href="#i-mic"/></svg></div>
                 <div class="p-bcard p-b3">Late night drive<svg class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg></div>
@@ -1106,26 +1093,17 @@
                 <div class="p-bcard p-b6">Focus beats<svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></div>
               </div>
             </div>
-            <div class="p-nav">
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
-              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="p-miniplayer"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div><div class="p-eq"><i></i><i></i><i></i></div><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg><u></u></div><div class="p-nav"><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div><div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div></div>
+</div>
+      </div></div>
       <span class="shot-label"><b>02</b> search</span>
     </div>
-
     <div class="shot reveal">
-      <div class="phone-stage">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="p-notch"></div>
-            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
-            <div class="p-body">
-              <div class="p-greeting">Library</div>
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-burger"><i></i><i></i><i></i></div><div class="p-body"><div class="p-greeting grad">Library</div>
               <div class="p-newpl">
                 <svg class="i" viewBox="0 0 24 24"><use href="#i-plus"/></svg>
                 New playlist
@@ -1151,26 +1129,17 @@
                 </div>
               </div>
             </div>
-            <div class="p-nav">
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
-              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+<div class="p-miniplayer"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div><div class="p-eq"><i></i><i></i><i></i></div><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg><u></u></div><div class="p-nav"><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div></div>
+</div>
+      </div></div>
       <span class="shot-label"><b>03</b> library</span>
     </div>
-
     <div class="shot reveal">
-      <div class="phone-stage">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="p-notch"></div>
-            <div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
-            <div class="p-body">
-              <div class="p-profile">
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-burger"><i></i><i></i><i></i></div><div class="p-body"><div class="p-profile">
                 <div class="p-avatar-ring"><div class="p-avatar">S</div></div>
                 <div class="p-pname">sam</div>
                 <div class="p-phandle">night listener</div>
@@ -1185,29 +1154,45 @@
                   <div class="p-anthem-play"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div>
                 </div>
 
-                <div class="p-edit">
-                  <svg class="i" viewBox="0 0 24 24"><use href="#i-pencil"/></svg>
-                  Edit profile
-                </div>
-                <div class="p-logout">
-                  <svg class="i" viewBox="0 0 24 24"><use href="#i-power"/></svg>
-                  Log out
-                </div>
-                <span class="p-saved">Saved to your account</span>
-              </div>
-            </div>
-            <div class="p-nav">
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div>
-              <div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div>
-              <div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+                <div class="p-edit"><svg class="i" viewBox="0 0 24 24"><use href="#i-pencil"/></svg> Edit profile</div></div><div class="p-h bar">Your stats</div><div class="p-stats"><div><b>12h</b><small>listened</small></div><div><b>214</b><small>plays</small></div><div><b>38</b><small>liked</small></div></div></div>
+<div class="p-miniplayer"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div><div class="p-eq"><i></i><i></i><i></i></div><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg><u></u></div><div class="p-nav"><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-home"/></svg><span>Home</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg><span>Search</span></div><div class="p-nav-item"><svg class="i" viewBox="0 0 24 24"><use href="#i-music"/></svg><span>Playlists</span></div><div class="p-nav-item active"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg><span>Profile</span></div></div>
+</div>
+      </div></div>
       <span class="shot-label"><b>04</b> profile</span>
     </div>
+    <div class="shot reveal">
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen tinted">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-body"><div class="p-now">NOW PLAYING</div><div class="p-sleeve"><div class="p-record"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-front"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg><div class="p-fplay"><svg class="i" viewBox="0 0 24 24"><use href="#i-play"/></svg></div><div class="p-ft"><b>Night Bus Home</b><small>The Lantern Club</small></div></div></div><svg class="p-seek" viewBox="0 0 240 16"><path d="M2 8q6-6 12 0t12 0t12 0t12 0t12 0t12 0t12 0" /><line x1="86" y1="8" x2="238" y2="8"/><circle cx="86" cy="8" r="5"/></svg><div class="p-times"><span>1:04</span><span>3:12</span></div><div class="p-ctl"><span>⇄</span><span><svg viewBox="0 0 24 24" class="f"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></span><em><i></i><i></i></em><span><svg viewBox="0 0 24 24" class="f"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></span><span>↻</span></div><div class="p-pills"><span>Lyrics</span><span>Download</span><span>Playlist</span></div><div class="p-lcardx"><small>LYRICS</small><b>I keep the window down</b><b class="on">Your song is on the radio</b><b>We take the long way round</b></div></div>
 
+</div>
+      </div></div>
+      <span class="shot-label"><b>05</b> player</span>
+    </div>
+    <div class="shot reveal">
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen tinted">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-body"><div class="p-lhead"><div class="p-round"><svg class="art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect width="100" height="100" fill="#f22b46"/><circle cx="62" cy="40" r="26" fill="#ffd9a0"/><path d="M0 70H100V100H0Z" fill="#3a0d16"/></svg></div><div class="p-mt"><b>Night Bus Home</b><small>The Lantern Club</small></div></div><div class="p-lines"><p class="far">City lights are fading slow</p><p class="near">I keep the window down</p><p class="now"><span>Your song is </span>on the radio</p><p class="near">We take the long way round</p><p class="far">No need to say a word</p></div><svg class="p-seek" viewBox="0 0 240 16"><path d="M2 8q6-6 12 0t12 0t12 0t12 0t12 0t12 0t12 0" /><line x1="86" y1="8" x2="238" y2="8"/><circle cx="86" cy="8" r="5"/></svg><div class="p-ctl"><span>⇄</span><span><svg viewBox="0 0 24 24" class="f"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></span><em><i></i><i></i></em><span><svg viewBox="0 0 24 24" class="f"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg></span><span>↻</span></div></div>
+
+</div>
+      </div></div>
+      <span class="shot-label"><b>06</b> lyrics</span>
+    </div>
+    <div class="shot reveal">
+      <div class="phone-stage"><div class="phone">
+<div class="phone-screen">
+<div class="p-notch"></div>
+<div class="p-status"><span>11:01</span><span>●●● 8%</span></div>
+<div class="p-body"><div class="p-mhead"><div class="p-face">S</div><b>sam</b><small>night listener</small></div><div class="p-mrow"><em style="background:hsl(350 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-user"/></svg></em><div><b>Accounts</b><small>Add, switch, log out</small></div></div><div class="p-mrow"><em style="background:hsl(275 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-zap"/></svg></em><div><b>Themes & background</b><small>Colors, fonts, your own photo</small></div></div><div class="p-mrow"><em style="background:hsl(205 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-mic"/></svg></em><div><b>Settings</b><small>Notification, autoplay, record</small></div></div><div class="p-mrow"><em style="background:hsl(235 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-moon"/></svg></em><div><b>Sleep timer</b><small>Stop the music later</small></div></div><div class="p-mrow"><em style="background:hsl(140 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg></em><div><b>Storage</b><small>Downloads and stats</small></div></div><div class="p-mrow"><em style="background:hsl(35 70% 52%)"><svg class="i" viewBox="0 0 24 24"><use href="#i-phone"/></svg></em><div><b>About</b><small>Version and website</small></div></div></div>
+
+</div>
+      </div></div>
+      <span class="shot-label"><b>07</b> menu</span>
+    </div>
   </div>
   <p class="shots-hint">drag or swipe to see the rest</p>
 </section>
@@ -1271,15 +1256,15 @@
       <div>
         <h2>Get the APK.</h2>
         <p>
-          The file is 53.54 MB. Move it to your phone, tap it, and allow installs from that app if Android asks. No account needed.
+          The file is 53.58 MB. Move it to your phone, tap it, and allow installs from that app if Android asks. No account needed.
         </p>
 
         <div class="dl-buttons">
-          <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
+          <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/igxl6msds8onzi6ah7pzy/streamy-1.3.1.apk?rlkey=gmeuhxyfnpa68ux0m0bz5dz6o&st=sgwvn3zs&dl=1">
             <svg class="i" viewBox="0 0 24 24"><use href="#i-android"/></svg>
             <span class="t">
               <b>Download APK</b>
-              <small>Android 9+, 53.54 MB</small>
+              <small>Android 9+, 53.58 MB</small>
             </span>
           </a>
 
@@ -1307,8 +1292,8 @@
           <span class="tag">ANDROID</span>
         </div>
         <div class="rows">
-          <div class="row"><span>Version</span><b data-version>1.3</b></div>
-          <div class="row"><span>Size</span><b>53.54 MB</b></div>
+          <div class="row"><span>Version</span><b data-version>1.3.1</b></div>
+          <div class="row"><span>Size</span><b>53.58 MB</b></div>
           <div class="row"><span>Requires</span><b>Android 9+</b></div>
           <div class="row"><span>File type</span><b>APK</b></div>
           <div class="row"><span>Updated</span><b>2026</b></div>
@@ -1382,7 +1367,7 @@
           <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
         </summary>
         <div class="body">
-          Android 9 and newer. The APK is 53.54 MB. iPhone and Windows builds aren't ready yet.
+          Android 9 and newer. The APK is 53.58 MB. iPhone and Windows builds aren't ready yet.
         </div>
       </details>
 
@@ -1403,7 +1388,7 @@
   <h2>Give it a try.</h2>
   <p>If you don't like it, uninstall it. There's no account to cancel and no trial to remember.</p>
   <div class="hero-cta">
-    <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
+    <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/igxl6msds8onzi6ah7pzy/streamy-1.3.1.apk?rlkey=gmeuhxyfnpa68ux0m0bz5dz6o&st=sgwvn3zs&dl=1">
       <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
       Download APK
     </a>
@@ -1415,7 +1400,7 @@
 </section>
 
 <a class="dock" id="dock" data-apk href="#download">
-  <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download Streamy <span data-version>1.3</span>
+  <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download Streamy <span data-version>1.3.1</span>
 </a>
 
 <footer>
@@ -1441,8 +1426,8 @@
         </div>
         <div class="foot-col">
           <h4>Build</h4>
-          <span>version 1.3</span>
-          <span>53.54 MB</span>
+          <span>version 1.3.1</span>
+          <span>53.58 MB</span>
           <span>Android 9+</span>
           <span>updated 2026</span>
         </div>
@@ -1482,6 +1467,7 @@
       img.decoding = 'async';
       img.className = 'brand-img';
       img.onload = () => {
+        // wait until the picture is fully ready, so it doesn't pop in half drawn
         const show = () => { el.appendChild(img); el.classList.add('pop'); };
         img.decode ? img.decode().then(show, show) : show();
         if (!document.querySelector('link[rel="icon"]')){
@@ -1499,13 +1485,15 @@
 
   document.querySelectorAll('[data-brand]').forEach(loadBrand);
 
+  // ---- change these when you release a new build ----
   const APP = {
-    version: '1.3',
-    apk: 'https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1'
+    version: '1.3.1',
+    apk: 'https://www.dropbox.com/scl/fi/igxl6msds8onzi6ah7pzy/streamy-1.3.1.apk?rlkey=gmeuhxyfnpa68ux0m0bz5dz6o&st=sgwvn3zs&dl=1'
   };
   document.querySelectorAll('[data-apk]').forEach(a => a.href = APP.apk);
   document.querySelectorAll('[data-version]').forEach(e => e.textContent = APP.version);
 
+  // album art in the mockups
   const art = [['#f97316','#be185d'],['#6366f1','#0ea5e9'],['#10b981','#064e3b'],['#ec4899','#6d28d9'],['#f59e0b','#7f1d1d']];
   document.querySelectorAll('[data-wave]').forEach(el => {
     const [a, b] = art[Number(el.dataset.seed) % art.length];
@@ -1514,6 +1502,7 @@
     (el.closest('.p-feat-wave') || el).remove();
   });
 
+  // ---- the phone at the top really works ----
   const lines = ['City lights are fading slow', 'I keep the window down', 'Your song is on the radio', 'We take the long way round',
     'No need to say a word tonight', 'The road already knows', 'So let it play until it’s light', 'And leave the volume low'];
   const phone = document.querySelector('.hero .phone-screen');
@@ -1531,11 +1520,13 @@
   body.addEventListener('click', e => {
     if (!e.target.closest('.p-play, .p-quick')) return;
     current = -1;
-    body.innerHTML = '<div class="np"><div class="np-art" style="background:linear-gradient(145deg,#ec4899,#6d28d9)"></div>'
-      + '<b>Pool Lights</b><small>Kite Club</small><div class="np-line"></div><div class="np-bar"><i></i></div></div>';
+    const player = document.querySelectorAll('.shot .p-body')[4].cloneNode(true);
+    player.querySelector('.p-lcardx').remove();
+    body.innerHTML = '<div class="np">' + player.innerHTML + '<div class="np-line"></div><div class="np-bar"><i></i></div></div>';
     paint();
   });
 
+  // ---- lyrics demo ----
   const card = document.getElementById('lyricCard');
   const track = document.createElement('div');
   track.className = 'lyric-track';
@@ -1558,6 +1549,7 @@
   paint();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { step++; paint(); }, 2200);
 
+  // ---- theme colours ----
   const swatches = [...document.querySelectorAll('.swatches button')];
   const theme = b => {
     const root = document.documentElement.style;
@@ -1567,6 +1559,7 @@
   swatches.forEach(b => b.onclick = () => theme(b));
   theme(swatches[0]);
 
+  // ---- profile demo ----
   const pcard = document.getElementById('pcard');
   const ring = pcard.querySelector('.ring');
   const looks = {
@@ -1592,6 +1585,7 @@
     choose(0);
   });
 
+  // the phone-width download button steps aside near the other ones
   const dock = document.getElementById('dock');
   const busy = new Set();
   const watch = new IntersectionObserver(es => {
