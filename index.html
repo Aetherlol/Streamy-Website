@@ -77,7 +77,6 @@
     display:none;
     overflow:hidden;flex:none;
   }
-  /* slides the name over, then the icon springs out */
   .brand-mark.pop{display:block;animation:icon-pop .7s cubic-bezier(.34,1.56,.64,1) .15s both}
   @keyframes icon-pop{
     from{width:0;margin-right:-10px;opacity:0;transform:scale(0) rotate(-25deg)}
@@ -837,7 +836,7 @@
       </p>
 
       <div class="hero-cta reveal">
-        <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/eg7aiqb73asfrlurcsvpp/streamy-1.2.0.apk?rlkey=fm7xwx6mny5z8ur17w84ko0hk&st=ghsr1z8x&dl=1">
+        <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
           <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
           Download APK
         </a>
@@ -1272,15 +1271,15 @@
       <div>
         <h2>Get the APK.</h2>
         <p>
-          The file is 53.44 MB. Move it to your phone, tap it, and allow installs from that app if Android asks. No account needed.
+          The file is 53.54 MB. Move it to your phone, tap it, and allow installs from that app if Android asks. No account needed.
         </p>
 
         <div class="dl-buttons">
-          <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/eg7aiqb73asfrlurcsvpp/streamy-1.2.0.apk?rlkey=fm7xwx6mny5z8ur17w84ko0hk&st=ghsr1z8x&dl=1">
+          <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
             <svg class="i" viewBox="0 0 24 24"><use href="#i-android"/></svg>
             <span class="t">
               <b>Download APK</b>
-              <small>Android 9+, 53.44 MB</small>
+              <small>Android 9+, 53.54 MB</small>
             </span>
           </a>
 
@@ -1308,8 +1307,8 @@
           <span class="tag">ANDROID</span>
         </div>
         <div class="rows">
-          <div class="row"><span>Version</span><b data-version>1.2</b></div>
-          <div class="row"><span>Size</span><b>53.44 MB</b></div>
+          <div class="row"><span>Version</span><b data-version>1.3</b></div>
+          <div class="row"><span>Size</span><b>53.54 MB</b></div>
           <div class="row"><span>Requires</span><b>Android 9+</b></div>
           <div class="row"><span>File type</span><b>APK</b></div>
           <div class="row"><span>Updated</span><b>2026</b></div>
@@ -1383,7 +1382,7 @@
           <svg class="i" viewBox="0 0 24 24"><use href="#i-chevron"/></svg>
         </summary>
         <div class="body">
-          Android 9 and newer. The APK is 53.44 MB. iPhone and Windows builds aren't ready yet.
+          Android 9 and newer. The APK is 53.54 MB. iPhone and Windows builds aren't ready yet.
         </div>
       </details>
 
@@ -1404,7 +1403,7 @@
   <h2>Give it a try.</h2>
   <p>If you don't like it, uninstall it. There's no account to cancel and no trial to remember.</p>
   <div class="hero-cta">
-    <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/eg7aiqb73asfrlurcsvpp/streamy-1.2.0.apk?rlkey=fm7xwx6mny5z8ur17w84ko0hk&st=ghsr1z8x&dl=1">
+    <a data-apk class="btn primary" href="https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1">
       <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg>
       Download APK
     </a>
@@ -1416,7 +1415,7 @@
 </section>
 
 <a class="dock" id="dock" data-apk href="#download">
-  <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download Streamy <span data-version>1.2</span>
+  <svg class="i" viewBox="0 0 24 24"><use href="#i-download"/></svg> Download Streamy <span data-version>1.3</span>
 </a>
 
 <footer>
@@ -1442,8 +1441,8 @@
         </div>
         <div class="foot-col">
           <h4>Build</h4>
-          <span>version 1.2</span>
-          <span>53.44 MB</span>
+          <span>version 1.3</span>
+          <span>53.54 MB</span>
           <span>Android 9+</span>
           <span>updated 2026</span>
         </div>
@@ -1483,7 +1482,6 @@
       img.decoding = 'async';
       img.className = 'brand-img';
       img.onload = () => {
-        // wait until the picture is fully ready, so it doesn't pop in half drawn
         const show = () => { el.appendChild(img); el.classList.add('pop'); };
         img.decode ? img.decode().then(show, show) : show();
         if (!document.querySelector('link[rel="icon"]')){
@@ -1501,15 +1499,13 @@
 
   document.querySelectorAll('[data-brand]').forEach(loadBrand);
 
-  // ---- change these when you release a new build ----
   const APP = {
-    version: '1.2',
-    apk: 'https://www.dropbox.com/scl/fi/eg7aiqb73asfrlurcsvpp/streamy-1.2.0.apk?rlkey=fm7xwx6mny5z8ur17w84ko0hk&st=ghsr1z8x&dl=1'
+    version: '1.3',
+    apk: 'https://www.dropbox.com/scl/fi/lce04tfd1wanambgcey8e/streamy-1.3.0.apk?rlkey=rvvb9rcc9bi6w0fs2xmgfo9sz&st=u47gimoa&dl=1'
   };
   document.querySelectorAll('[data-apk]').forEach(a => a.href = APP.apk);
   document.querySelectorAll('[data-version]').forEach(e => e.textContent = APP.version);
 
-  // album art in the mockups
   const art = [['#f97316','#be185d'],['#6366f1','#0ea5e9'],['#10b981','#064e3b'],['#ec4899','#6d28d9'],['#f59e0b','#7f1d1d']];
   document.querySelectorAll('[data-wave]').forEach(el => {
     const [a, b] = art[Number(el.dataset.seed) % art.length];
@@ -1518,7 +1514,6 @@
     (el.closest('.p-feat-wave') || el).remove();
   });
 
-  // ---- the phone at the top really works ----
   const lines = ['City lights are fading slow', 'I keep the window down', 'Your song is on the radio', 'We take the long way round',
     'No need to say a word tonight', 'The road already knows', 'So let it play until it’s light', 'And leave the volume low'];
   const phone = document.querySelector('.hero .phone-screen');
@@ -1541,7 +1536,6 @@
     paint();
   });
 
-  // ---- lyrics demo ----
   const card = document.getElementById('lyricCard');
   const track = document.createElement('div');
   track.className = 'lyric-track';
@@ -1564,7 +1558,6 @@
   paint();
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { step++; paint(); }, 2200);
 
-  // ---- theme colours ----
   const swatches = [...document.querySelectorAll('.swatches button')];
   const theme = b => {
     const root = document.documentElement.style;
@@ -1574,7 +1567,6 @@
   swatches.forEach(b => b.onclick = () => theme(b));
   theme(swatches[0]);
 
-  // ---- profile demo ----
   const pcard = document.getElementById('pcard');
   const ring = pcard.querySelector('.ring');
   const looks = {
@@ -1600,7 +1592,6 @@
     choose(0);
   });
 
-  // the phone-width download button steps aside near the other ones
   const dock = document.getElementById('dock');
   const busy = new Set();
   const watch = new IntersectionObserver(es => {
